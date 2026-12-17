@@ -261,6 +261,38 @@
       border-color: rgba(255, 255, 255, 0.45);
     }
 
+    /* Page Navigation Tabs */
+    .nav-tabs {
+      display: inline-flex;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 4px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .nav-tab {
+      text-decoration: none;
+      color: var(--ink-secondary);
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 9px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .nav-tab:hover {
+      color: var(--ink);
+      background: var(--surface-muted);
+    }
+
+    .nav-tab.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
     /* Architectural 4-Column Quick-Stats Bar */
     .stat-bar {
       display: grid;
@@ -677,6 +709,11 @@
         </div>
       </div>
     </section>
+
+    <nav class="nav-tabs" aria-label="Dashboard views">
+      <a class="nav-tab active" href="./index.html">Live &amp; Recent</a>
+      <a class="nav-tab" href="./longterm.html">Long-Term &amp; Rainfall</a>
+    </nav>
 
     <div class="stat-bar" id="quick-ribbon">
       <div class="stat-cell">

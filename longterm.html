@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>It's Dick, Upper Horton — Long-Term &amp; Rainfall</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg: #f5f4ef;
+      --surface: #ffffff;
+      --surface-muted: #faf9f6;
+      --ink: #16241f;
+      --ink-secondary: #5c6b64;
+      --border: #e3e0d7;
+      --border-hover: #c5bfb1;
+      --accent: #1f4d3c;
+      --accent-soft: #e7efe9;
+      --ochre: #b86b24;
+      --ochre-bg: #fbf1e6;
+      --slate-blue: #2f6689;
+      --slate-blue-bg: #e8f1f6;
+      --sage: #256442;
+      --sage-bg: #e7f3ec;
+      --radius: 16px;
+      --shadow: 0 1px 2px rgba(22, 36, 31, 0.04), 0 8px 24px rgba(22, 36, 31, 0.04);
+      --shadow-hover: 0 2px 6px rgba(22, 36, 31, 0.06), 0 14px 32px rgba(22, 36, 31, 0.08);
+      --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 24px 18px 48px;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: 20px;
+      padding: 26px 28px;
+      color: #f8faf8;
+      margin-bottom: 14px;
+      box-shadow: 0 14px 34px rgba(17, 34, 28, 0.14);
+      background: linear-gradient(135deg, #183d32 0%, #235545 55%, #2f6c58 100%);
+    }
+
+    .hero-topo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.09;
+      pointer-events: none;
+    }
+
+    .hero-top {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+    }
+
+    .hero-brand {
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+      max-width: 680px;
+    }
+
+    .emblem {
+      width: 58px;
+      height: 58px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 15px;
+      backdrop-filter: blur(8px);
+      margin-top: 2px;
+    }
+
+    .emblem svg {
+      width: 32px;
+      height: 32px;
+    }
+
+    .eyebrow {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: rgba(248, 250, 248, 0.76);
+      margin-bottom: 4px;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: clamp(1.65rem, 3vw, 2.15rem);
+      letter-spacing: -0.015em;
+      color: #ffffff;
+      line-height: 1.12;
+    }
+
+    .hero-sub {
+      margin: 5px 0 0;
+      font-size: 0.88rem;
+      color: rgba(248, 250, 248, 0.8);
+      font-weight: 500;
+    }
+
+    .hero-callout {
+      margin: 12px 0 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: #f8faf8;
+    }
+
+    .hero-controls {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 9px;
+    }
+
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(12, 22, 18, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.81rem;
+      font-weight: 500;
+      color: #f4f7f5;
+    }
+
+    @keyframes livePulse {
+      0% { box-shadow: 0 0 0 0 rgba(110, 231, 183, 0.7); }
+      70% { box-shadow: 0 0 0 6px rgba(110, 231, 183, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(110, 231, 183, 0); }
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #6ee7b7;
+      animation: livePulse 2.4s infinite;
+      flex-shrink: 0;
+    }
+
+    .control-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .refresh-btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .refresh-btn:hover {
+      background: rgba(255, 255, 255, 0.22);
+      border-color: rgba(255, 255, 255, 0.45);
+    }
+
+    /* Navigation Tabs */
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .nav-tabs {
+      display: inline-flex;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 4px;
+      box-shadow: var(--shadow);
+    }
+
+    .nav-tab {
+      text-decoration: none;
+      color: var(--ink-secondary);
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 9px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .nav-tab:hover {
+      color: var(--ink);
+      background: var(--surface-muted);
+    }
+
+    .nav-tab.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .year-control {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 6px 12px;
+      box-shadow: var(--shadow);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .year-control select {
+      border: 0;
+      background: transparent;
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+      outline: none;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .pill-falling {
+      background: var(--ochre-bg);
+      color: var(--ochre);
+    }
+
+    .pill-standby {
+      background: var(--slate-blue-bg);
+      color: var(--slate-blue);
+    }
+
+    .pill-active {
+      background: var(--sage-bg);
+      color: var(--sage);
+    }
+
+    .banner {
+      display: none;
+      background: var(--ochre-bg);
+      color: #7c4412;
+      border: 1px solid #e7cba9;
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      font-size: 0.9rem;
+    }
+
+    .banner.visible {
+      display: block;
+    }
+
+    /* 4 Summary Cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px 17px;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--border-hover);
+    }
+
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .card-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-secondary);
+    }
+
+    .card-badge {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .card-value {
+      font-size: 2.05rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      line-height: 1.12;
+    }
+
+    .card-unit {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      margin-left: 3px;
+    }
+
+    .mini-stats {
+      display: flex;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .mini-stat {
+      background: var(--surface-muted);
+      border: 1px solid #ebe8e0;
+      border-radius: 10px;
+      padding: 6px 10px;
+      flex: 1;
+    }
+
+    .mini-stat-k {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-secondary);
+    }
+
+    .mini-stat-v {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .card-footer {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid #f0ede6;
+      font-size: 0.82rem;
+      color: var(--ink-secondary);
+    }
+
+    /* Charts & Table */
+    .charts {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .chart-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .chart-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .chart-title {
+      margin: 0;
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+
+    .chart-sub {
+      margin: 2px 0 0;
+      font-size: 0.8rem;
+      color: var(--ink-secondary);
+    }
+
+    .chart-box {
+      position: relative;
+      height: 300px;
+      width: 100%;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+
+    th {
+      text-align: left;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-secondary);
+      padding: 10px 10px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 9px 10px;
+      border-bottom: 1px solid #f0ede6;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    td.num, th.num {
+      text-align: right;
+    }
+
+    td.muted {
+      color: var(--ink-secondary);
+    }
+
+    footer {
+      margin-top: 24px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--ink-secondary);
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 640px) {
+      .hero {
+        padding: 20px;
+      }
+      .hero-controls {
+        align-items: flex-start;
+        width: 100%;
+        flex-direction: row;
+        justify-content: space-between;
+        flex-wrap: wrap;
+      }
+      .chart-box {
+        height: 245px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <svg class="hero-topo" viewBox="0 0 900 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <g fill="none" stroke="#ffffff" stroke-width="1.2">
+          <path d="M-40 210 C 120 140, 260 250, 440 175 C 620 100, 740 190, 940 120"/>
+          <path d="M-40 175 C 140 105, 280 215, 455 140 C 630 65, 760 155, 940 85"/>
+          <path d="M-40 140 C 160 70, 300 180, 470 105 C 640 30, 780 120, 940 50"/>
+          <path d="M-40 105 C 180 35, 320 145, 485 70 C 650 -5, 800 85, 940 15"/>
+          <ellipse cx="690" cy="145" rx="130" ry="58"/>
+          <ellipse cx="690" cy="145" rx="82" ry="34"/>
+        </g>
+      </svg>
+
+      <div class="hero-top">
+        <div class="hero-brand">
+          <div class="emblem" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none" stroke="rgba(255,255,255,0.92)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 38V24M24 38V14M36 38V20"/>
+              <path d="M8 38h32"/>
+            </svg>
+          </div>
+          <div>
+            <div class="eyebrow">Upper Horton Long-Term Record · Gwydir Valley</div>
+            <h1 id="station-name">It's Dick, Upper Horton</h1>
+            <p class="hero-sub" id="station-meta">Upper Horton, NSW · 384 m ASL</p>
+            <div class="hero-callout" id="longterm-callout">Monthly temperature extremes and rainfall vs district average</div>
+          </div>
+        </div>
+        <div class="hero-controls">
+          <div class="live-badge">
+            <span class="live-dot"></span>
+            <span id="updated-at">Loading data…</span>
+          </div>
+          <div class="control-row">
+            <div id="stale-badge" class="pill pill-falling" style="display:none;"></div>
+            <button type="button" class="refresh-btn" id="refresh-btn">Refresh</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="nav-bar">
+      <nav class="nav-tabs" aria-label="Dashboard views">
+        <a class="nav-tab" href="./index.html">Live &amp; Recent</a>
+        <a class="nav-tab active" href="./longterm.html">Long-Term &amp; Rainfall</a>
+      </nav>
+      <label class="year-control" for="year-select">
+        <span>Year</span>
+        <select id="year-select"></select>
+      </label>
+    </div>
+
+    <div id="status-banner" class="banner"></div>
+
+    <section class="grid">
+      <div class="card" id="card-temp-extremes">
+        <div>
+          <div class="card-head">
+            <div class="card-label">Recorded Extremes</div>
+            <span class="card-badge" id="badge-extremes-year">Year</span>
+          </div>
+          <div class="mini-stats" style="margin-top: 4px;">
+            <div class="mini-stat">
+              <span class="mini-stat-k">Lowest Min</span>
+              <span class="mini-stat-v" id="val-record-min">--</span>
+            </div>
+            <div class="mini-stat">
+              <span class="mini-stat-k">Highest Max</span>
+              <span class="mini-stat-v" id="val-record-max">--</span>
+            </div>
+          </div>
+        </div>
+        <div class="card-footer" id="sub-extremes">Across logged months</div>
+      </div>
+
+      <div class="card" id="card-rain-ytd">
+        <div>
+          <div class="card-head">
+            <div class="card-label">YTD Rainfall vs Avg</div>
+            <span class="pill pill-standby" id="badge-rain-status">Standby · GP14</span>
+          </div>
+          <div class="card-value"><span id="val-rain-ytd">--</span><span class="card-unit">mm</span></div>
+        </div>
+        <div class="card-footer" id="sub-rain-ytd">Tipping gauge ready — awaiting GP14</div>
+      </div>
+
+      <div class="card" id="card-rain-baseline">
+        <div>
+          <div class="card-head">
+            <div class="card-label">Upper Horton Annual Avg</div>
+            <span class="card-badge">BOM Mean</span>
+          </div>
+          <div class="card-value"><span id="val-rain-annual-avg">688.2</span><span class="card-unit">mm</span></div>
+        </div>
+        <div class="card-footer" id="sub-rain-baseline">Current month average: --</div>
+      </div>
+
+      <div class="card" id="card-months-logged">
+        <div>
+          <div class="card-head">
+            <div class="card-label">Record Coverage</div>
+            <span class="card-badge" id="badge-coverage-years">Archive</span>
+          </div>
+          <div class="card-value"><span id="val-months-logged">--</span><span class="card-unit">mo</span></div>
+        </div>
+        <div class="card-footer" id="sub-months-logged">0 days logged</div>
+      </div>
+    </section>
+
+    <section class="charts">
+      <div class="chart-card">
+        <div class="chart-head">
+          <div>
+            <h2 class="chart-title">Monthly Min, Mean &amp; Max Temperature</h2>
+            <p class="chart-sub" id="temp-chart-sub">Calendar year monthly temperature envelope (°C)</p>
+          </div>
+        </div>
+        <div class="chart-box">
+          <canvas id="monthlyTempChart"></canvas>
+        </div>
+      </div>
+
+      <div class="chart-card">
+        <div class="chart-head">
+          <div>
+            <h2 class="chart-title">Monthly Rainfall vs Upper Horton Average (mm)</h2>
+            <p class="chart-sub" id="rain-chart-sub">Recorded monthly totals against long-term district mean (688.2 mm/yr)</p>
+          </div>
+          <span class="pill pill-standby" id="rain-gauge-pill">Tipping-bucket gauge pending (GP14) — displaying long-term average baseline</span>
+        </div>
+        <div class="chart-box">
+          <canvas id="monthlyRainChart"></canvas>
+        </div>
+      </div>
+
+      <div class="chart-card">
+        <div class="chart-head">
+          <div>
+            <h2 class="chart-title">Monthly Climate Ledger</h2>
+            <p class="chart-sub" id="ledger-sub">Selected year monthly summary</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Month</th>
+                <th class="num">Min °C</th>
+                <th class="num">Mean °C</th>
+                <th class="num">Max °C</th>
+                <th class="num">Rain (mm)</th>
+                <th class="num">Avg Rain (mm)</th>
+                <th class="num">% of Avg</th>
+                <th class="num">Days</th>
+              </tr>
+            </thead>
+            <tbody id="ledger-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span><a href="./data/weather.json">weather.json</a></span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      const DEFAULT_AVG_RAIN = {
+        "01": 86.7, "02": 76.3, "03": 57.8, "04": 39.2, "05": 42.1, "06": 45.5,
+        "07": 42.7, "08": 40.9, "09": 43.7, "10": 62.8, "11": 73.8, "12": 76.7,
+      };
+
+      const fmtNum = (val, digits = 1) =>
+        val === null || val === undefined || Number.isNaN(Number(val))
+          ? "--"
+          : Number(val).toFixed(digits);
+
+      const fmtTime = (iso) => {
+        if (!iso) return "Unavailable";
+        const d = new Date(iso);
+        if (Number.isNaN(d.getTime())) return iso;
+        return d.toLocaleString(undefined, {
+          weekday: "short",
+          day: "numeric",
+          month: "short",
+          hour: "2-digit",
+          minute: "2-digit",
+        });
+      };
+
+      const tooltipStyle = {
+        backgroundColor: "#16241f",
+        titleColor: "#f5f4ef",
+        bodyColor: "#e3e0d7",
+        padding: 10,
+        cornerRadius: 10,
+        displayColors: true,
+      };
+
+      let payloadData = null;
+      let tempChartInstance = null;
+      let rainChartInstance = null;
+
+      function getAvgRainMap(data) {
+        const climate = (data && data.climate) || {};
+        return climate.monthly_avg_rain_mm || DEFAULT_AVG_RAIN;
+      }
+
+      function populateYearSelect(data) {
+        const select = document.getElementById("year-select");
+        const years = new Set();
+        const nowYear = String(new Date().getFullYear());
+        years.add(nowYear);
+        (data.monthly || []).forEach((m) => {
+          if (m.month && m.month.length >= 4) years.add(m.month.slice(0, 4));
+        });
+        const sorted = Array.from(years).sort().reverse();
+        const prev = select.value;
+        select.innerHTML = "";
+        sorted.forEach((yr) => {
+          const opt = document.createElement("option");
+          opt.value = yr;
+          opt.textContent = yr;
+          select.appendChild(opt);
+        });
+        select.value = sorted.includes(prev) ? prev : sorted[0];
+      }
+
+      function buildYearSeries(data, year) {
+        const byMonth = {};
+        (data.monthly || []).forEach((row) => {
+          if (row.month && row.month.startsWith(year + "-")) {
+            byMonth[row.month] = row;
+          }
+        });
+        const avgMap = getAvgRainMap(data);
+
+        return MONTHS.map((label, idx) => {
+          const mm = String(idx + 1).padStart(2, "0");
+          const key = year + "-" + mm;
+          const row = byMonth[key] || null;
+          const avgRain = avgMap[mm] !== undefined ? avgMap[mm] : null;
+          const rain = row && row.rainfall_mm !== undefined ? row.rainfall_mm : null;
+          const pct =
+            rain !== null && avgRain
+              ? Math.round((rain / avgRain) * 1000) / 10
+              : null;
+          return {
+            key,
+            mm,
+            label,
+            tempMin: row ? row.temp_min_c : null,
+            tempMean: row ? row.temp_mean_c : null,
+            tempMax: row ? row.temp_max_c : null,
+            rain,
+            avgRain,
+            pct,
+            days: row ? row.days : 0,
+          };
+        });
+      }
+
+      function renderCards(data, year, series) {
+        const st = data.station || {};
+        document.getElementById("station-name").textContent =
+          st.name || "It's Dick, Upper Horton";
+        document.getElementById("station-meta").textContent =
+          (st.location || "Upper Horton, NSW") +
+          " · " +
+          (st.elevation_m || 384) +
+          " m ASL";
+        document.getElementById("updated-at").textContent =
+          "Updated " + fmtTime(data.generated_at);
+
+        if (data.generated_at) {
+          const ageMin = (Date.now() - new Date(data.generated_at).getTime()) / 60000;
+          const staleEl = document.getElementById("stale-badge");
+          if (ageMin > 120) {
+            staleEl.textContent = "Stale (" + Math.round(ageMin / 60) + "h old)";
+            staleEl.style.display = "inline-flex";
+          } else {
+            staleEl.style.display = "none";
+          }
+        }
+
+        // Extremes for selected year
+        document.getElementById("badge-extremes-year").textContent = year;
+        let minRow = null;
+        let maxRow = null;
+        series.forEach((s) => {
+          if (s.tempMin !== null && (minRow === null || s.tempMin < minRow.tempMin)) {
+            minRow = s;
+          }
+          if (s.tempMax !== null && (maxRow === null || s.tempMax > maxRow.tempMax)) {
+            maxRow = s;
+          }
+        });
+        document.getElementById("val-record-min").textContent = minRow
+          ? fmtNum(minRow.tempMin, 1) + " °C (" + minRow.label + ")"
+          : "--";
+        document.getElementById("val-record-max").textContent = maxRow
+          ? fmtNum(maxRow.tempMax, 1) + " °C (" + maxRow.label + ")"
+          : "--";
+        const activeMonths = series.filter((s) => s.days > 0).length;
+        document.getElementById("sub-extremes").textContent =
+          activeMonths + " month" + (activeMonths === 1 ? "" : "s") + " recorded in " + year;
+
+        // Rain YTD & gauge status
+        const climate = data.climate || {};
+        const isRainActive = climate.rain_gauge_status === "active";
+        const statusBadge = document.getElementById("badge-rain-status");
+        const gaugePill = document.getElementById("rain-gauge-pill");
+        if (isRainActive) {
+          statusBadge.className = "pill pill-active";
+          statusBadge.textContent = "Active · " + (climate.rain_gauge_pin || "GP14");
+          gaugePill.className = "pill pill-active";
+          gaugePill.textContent = "Tipping-bucket rain gauge active (" + (climate.rain_gauge_pin || "GP14") + ")";
+        } else {
+          statusBadge.className = "pill pill-standby";
+          statusBadge.textContent = "Standby · " + (climate.rain_gauge_pin || "GP14");
+          gaugePill.className = "pill pill-standby";
+          gaugePill.textContent = "Tipping-bucket gauge pending (" + (climate.rain_gauge_pin || "GP14") + ") — displaying long-term average baseline";
+        }
+
+        const rainRows = series.filter((s) => s.rain !== null);
+        if (rainRows.length > 0) {
+          const ytdRain = rainRows.reduce((acc, s) => acc + s.rain, 0);
+          const ytdAvg = rainRows.reduce((acc, s) => acc + (s.avgRain || 0), 0);
+          const ytdPct = ytdAvg > 0 ? Math.round((ytdRain / ytdAvg) * 1000) / 10 : null;
+          document.getElementById("val-rain-ytd").textContent = fmtNum(ytdRain, 1);
+          document.getElementById("sub-rain-ytd").textContent =
+            ytdPct !== null
+              ? fmtNum(ytdPct, 1) + "% of avg (" + fmtNum(ytdAvg, 1) + " mm)"
+              : year + " recorded total";
+        } else {
+          document.getElementById("val-rain-ytd").textContent = "--";
+          document.getElementById("sub-rain-ytd").textContent =
+            "Tipping gauge ready — awaiting " + (climate.rain_gauge_pin || "GP14");
+        }
+
+        // Annual baseline card
+        const annualAvg = climate.annual_avg_rain_mm || 688.2;
+        document.getElementById("val-rain-annual-avg").textContent = fmtNum(annualAvg, 1);
+        const curIdx = new Date().getMonth();
+        const curMm = String(curIdx + 1).padStart(2, "0");
+        const curAvg = getAvgRainMap(data)[curMm];
+        document.getElementById("sub-rain-baseline").textContent =
+          MONTHS[curIdx] + " average: " + fmtNum(curAvg, 1) + " mm";
+
+        // Record coverage
+        const totalMonths = (data.monthly || []).length;
+        const totalDays = (data.daily || []).length;
+        document.getElementById("val-months-logged").textContent = String(totalMonths);
+        document.getElementById("sub-months-logged").textContent =
+          totalDays + " day" + (totalDays === 1 ? "" : "s") + " logged overall";
+      }
+
+      function renderMonthlyTempChart(year, series) {
+        if (typeof Chart === "undefined") return;
+        document.getElementById("temp-chart-sub").textContent =
+          year + " monthly min, mean, and max temperature envelope (°C)";
+        const ctx = document.getElementById("monthlyTempChart").getContext("2d");
+        const grad = ctx.createLinearGradient(0, 0, 0, 270);
+        grad.addColorStop(0, "rgba(31, 77, 60, 0.2)");
+        grad.addColorStop(1, "rgba(31, 77, 60, 0.0)");
+
+        if (tempChartInstance) tempChartInstance.destroy();
+        tempChartInstance = new Chart(ctx, {
+          type: "line",
+          data: {
+            labels: series.map((s) => s.label),
+            datasets: [
+              {
+                label: "Max °C",
+                data: series.map((s) => s.tempMax),
+                borderColor: "#b86b24",
+                borderWidth: 1.8,
+                borderDash: [5, 4],
+                tension: 0.25,
+                spanGaps: false,
+                pointRadius: 4,
+              },
+              {
+                label: "Mean °C",
+                data: series.map((s) => s.tempMean),
+                borderColor: "#1f4d3c",
+                backgroundColor: grad,
+                fill: true,
+                borderWidth: 2.6,
+                tension: 0.25,
+                spanGaps: false,
+                pointRadius: 5,
+                pointBackgroundColor: "#1f4d3c",
+                pointBorderColor: "#ffffff",
+                pointBorderWidth: 1.5,
+              },
+              {
+                label: "Min °C",
+                data: series.map((s) => s.tempMin),
+                borderColor: "#2f6689",
+                borderWidth: 1.8,
+                borderDash: [5, 4],
+                tension: 0.25,
+                spanGaps: false,
+                pointRadius: 4,
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: "index", intersect: false },
+            plugins: {
+              legend: {
+                position: "bottom",
+                labels: { usePointStyle: true, boxWidth: 8, color: "#5c6b64" },
+              },
+              tooltip: tooltipStyle,
+            },
+            scales: {
+              x: { grid: { display: false }, ticks: { color: "#5c6b64" } },
+              y: {
+                title: { display: true, text: "°C", color: "#5c6b64" },
+                ticks: { color: "#5c6b64" },
+                grid: { color: "rgba(22, 36, 31, 0.06)" },
+              },
+            },
+          },
+        });
+      }
+
+      function renderMonthlyRainChart(year, series) {
+        if (typeof Chart === "undefined") return;
+        document.getElementById("rain-chart-sub").textContent =
+          year + " recorded monthly rainfall against Upper Horton long-term mean (688.2 mm/yr)";
+        const ctx = document.getElementById("monthlyRainChart").getContext("2d");
+
+        if (rainChartInstance) rainChartInstance.destroy();
+        rainChartInstance = new Chart(ctx, {
+          type: "bar",
+          data: {
+            labels: series.map((s) => s.label),
+            datasets: [
+              {
+                label: "Long-Term Avg (mm)",
+                data: series.map((s) => s.avgRain),
+                backgroundColor: "rgba(92, 107, 100, 0.24)",
+                borderColor: "rgba(92, 107, 100, 0.55)",
+                borderWidth: 1,
+                borderRadius: 6,
+              },
+              {
+                label: "Recorded (mm)",
+                data: series.map((s) => s.rain),
+                backgroundColor: "#2f6689",
+                borderColor: "#244f6b",
+                borderWidth: 1,
+                borderRadius: 6,
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: "index", intersect: false },
+            plugins: {
+              legend: {
+                position: "bottom",
+                labels: { usePointStyle: true, boxWidth: 8, color: "#5c6b64" },
+              },
+              tooltip: tooltipStyle,
+            },
+            scales: {
+              x: { grid: { display: false }, ticks: { color: "#5c6b64" } },
+              y: {
+                beginAtZero: true,
+                title: { display: true, text: "mm", color: "#5c6b64" },
+                ticks: { color: "#5c6b64" },
+                grid: { color: "rgba(22, 36, 31, 0.06)" },
+              },
+            },
+          },
+        });
+      }
+
+      function renderLedger(year, series) {
+        document.getElementById("ledger-sub").textContent =
+          year + " monthly temperature and rainfall summary";
+        const tbody = document.getElementById("ledger-body");
+        tbody.innerHTML = "";
+        series.forEach((s) => {
+          const tr = document.createElement("tr");
+          tr.innerHTML =
+            "<td><strong>" + s.label + " " + year + "</strong></td>" +
+            '<td class="num' + (s.tempMin === null ? " muted" : "") + '">' + fmtNum(s.tempMin, 1) + "</td>" +
+            '<td class="num' + (s.tempMean === null ? " muted" : "") + '">' + fmtNum(s.tempMean, 1) + "</td>" +
+            '<td class="num' + (s.tempMax === null ? " muted" : "") + '">' + fmtNum(s.tempMax, 1) + "</td>" +
+            '<td class="num' + (s.rain === null ? " muted" : "") + '">' + fmtNum(s.rain, 1) + "</td>" +
+            '<td class="num">' + fmtNum(s.avgRain, 1) + "</td>" +
+            '<td class="num' + (s.pct === null ? " muted" : "") + '">' + (s.pct !== null ? fmtNum(s.pct, 0) + "%" : "--") + "</td>" +
+            '<td class="num' + (s.days === 0 ? " muted" : "") + '">' + (s.days || "--") + "</td>";
+          tbody.appendChild(tr);
+        });
+      }
+
+      function renderYear() {
+        if (!payloadData) return;
+        const year = document.getElementById("year-select").value || String(new Date().getFullYear());
+        const series = buildYearSeries(payloadData, year);
+        renderCards(payloadData, year, series);
+        renderMonthlyTempChart(year, series);
+        renderMonthlyRainChart(year, series);
+        renderLedger(year, series);
+      }
+
+      function loadWeather() {
+        const btn = document.getElementById("refresh-btn");
+        btn.textContent = "Refreshing…";
+        fetch("./data/weather.json?t=" + Date.now(), { cache: "no-store" })
+          .then((resp) => {
+            if (!resp.ok) throw new Error("HTTP " + resp.status);
+            return resp.json();
+          })
+          .then((data) => {
+            document.getElementById("status-banner").classList.remove("visible");
+            payloadData = data;
+            populateYearSelect(data);
+            renderYear();
+          })
+          .catch(() => {
+            document.getElementById("updated-at").textContent = "No data yet";
+            const b = document.getElementById("status-banner");
+            b.textContent = "Weather data (docs/data/weather.json) has not been exported yet.";
+            b.classList.add("visible");
+          })
+          .finally(() => {
+            btn.textContent = "Refresh";
+          });
+      }
+
+      document.getElementById("year-select").addEventListener("change", renderYear);
+      document.getElementById("refresh-btn").addEventListener("click", loadWeather);
+      loadWeather();
+    })();
+  </script>
+</body>
+</html>
