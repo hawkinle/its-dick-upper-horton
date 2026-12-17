@@ -4,24 +4,24 @@
     "location": "Upper Horton, NSW",
     "elevation_m": 384
   },
-  "generated_at": "2026-12-18T03:14:01.639059+11:00",
+  "generated_at": "2026-12-18T03:21:02.509501+11:00",
   "current": {
     "temp_c": 24.27,
-    "temp_updated_at": "2026-12-18T03:13:14.115715+11:00",
+    "temp_updated_at": "2026-12-18T03:20:15.340713+11:00",
     "today_min_c": 24.12,
     "today_max_c": 25.46,
-    "pressure_sea_level_hpa": 1009.99,
-    "pressure_updated_at": "2026-12-18T03:13:14.115790+11:00",
+    "pressure_sea_level_hpa": 1010.02,
+    "pressure_updated_at": "2026-12-18T03:20:15.340821+11:00",
     "pressure_trend": {
-      "delta_3h_hpa": -1.25,
+      "delta_3h_hpa": -1.18,
       "direction": "falling",
       "label": "Falling",
       "alert": false
     },
-    "humidity_rh": 54.0,
+    "humidity_rh": 54.1,
     "today_min_humidity_rh": 43.2,
-    "dew_point_c": 14.38,
-    "delta_t_c": 6.3,
+    "dew_point_c": 14.4,
+    "delta_t_c": 6.28,
     "spray_window": {
       "status": "ideal",
       "label": "Ideal spray window (2\u20138 \u00b0C)"
@@ -153,19 +153,19 @@
     },
     {
       "date": "2026-12-18",
-      "temp_mean_c": 24.58,
+      "temp_mean_c": 24.57,
       "temp_min_c": 24.12,
       "temp_max_c": 25.46,
-      "pressure_mean_hpa": 1010.2,
+      "pressure_mean_hpa": 1010.19,
       "pressure_min_hpa": 1009.47,
       "pressure_max_hpa": 1011.24,
-      "humidity_mean_rh": 49.4,
+      "humidity_mean_rh": 49.6,
       "humidity_min_rh": 43.2,
-      "dew_point_mean_c": 13.23,
-      "delta_t_mean_c": 7.07,
+      "dew_point_mean_c": 13.28,
+      "delta_t_mean_c": 7.06,
       "gdd_base10": 14.79,
       "rainfall_mm": null,
-      "samples": 139
+      "samples": 143
     }
   ],
   "weekly": [
@@ -194,8 +194,8 @@
       "pressure_min_hpa": 1005.37,
       "pressure_max_hpa": 1011.24,
       "humidity_min_rh": 35.5,
-      "humidity_mean_rh": 45.1,
-      "dew_point_mean_c": 13.5,
+      "humidity_mean_rh": 45.2,
+      "dew_point_mean_c": 13.6,
       "delta_t_mean_c": 8.1
     }
   ]
