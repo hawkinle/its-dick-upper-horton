@@ -370,6 +370,100 @@
       color: var(--ink-secondary);
     }
 
+    .dt-wrap {
+      margin-top: 6px;
+    }
+
+    .dt-track {
+      position: relative;
+      height: 7px;
+      border-radius: 999px;
+      display: flex;
+      overflow: visible;
+      background: #e3e0d7;
+    }
+
+    .dt-seg-inv { width: 14.3%; background: #d4933b; border-radius: 999px 0 0 999px; }
+    .dt-seg-ideal { width: 42.9%; background: #4d8f68; }
+    .dt-seg-marg { width: 14.3%; background: #d4933b; }
+    .dt-seg-dry { width: 28.5%; background: #c2524c; border-radius: 0 999px 999px 0; }
+
+    .dt-dot {
+      position: absolute;
+      top: 50%;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 2.5px solid var(--ink);
+      transform: translate(-50%, -50%);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
+      transition: left 0.5s ease;
+    }
+
+    .dt-scale {
+      position: relative;
+      height: 15px;
+      font-size: 0.68rem;
+      color: var(--ink-secondary);
+      margin-top: 4px;
+    }
+
+    .dt-scale span {
+      position: absolute;
+      top: 0;
+    }
+
+    .dt-guide {
+      margin-top: 6px;
+      border-top: 1px solid #f0ede6;
+      padding-top: 8px;
+      font-size: 0.79rem;
+      color: var(--ink-secondary);
+    }
+
+    .dt-guide summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--accent);
+      list-style: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .dt-guide summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .dt-guide summary::before {
+      content: "▸";
+      font-size: 0.72rem;
+      transition: transform 0.2s ease;
+    }
+
+    .dt-guide[open] summary::before {
+      transform: rotate(90deg);
+    }
+
+    .dt-guide-body {
+      margin-top: 8px;
+      background: var(--surface-muted);
+      border: 1px solid #ebe8e0;
+      border-radius: 10px;
+      padding: 10px 12px;
+      line-height: 1.48;
+    }
+
+    .dt-guide-body ul {
+      margin: 6px 0;
+      padding-left: 16px;
+    }
+
+    .dt-guide-body li {
+      margin-bottom: 3px;
+    }
+
     @media (max-width: 760px) {
       .ag-strip {
         grid-template-columns: 1fr;
@@ -781,13 +875,45 @@
 
     <div class="ag-strip" id="paddock-strip">
       <div class="ag-card" id="card-spray-window">
-        <div class="ag-row">
-          <span class="card-label">Spray Window (Delta-T)</span>
-          <span class="ag-val"><span id="val-delta-t">--</span><span class="card-unit">°C</span></span>
-        </div>
         <div>
-          <span class="pill pill-steady" id="spray-window-pill" style="margin-top:2px;">Awaiting Delta-T</span>
+          <div class="ag-row">
+            <span class="card-label">Spray Window (Delta-T)</span>
+            <span class="ag-val"><span id="val-delta-t">--</span><span class="card-unit">°C</span></span>
+          </div>
+          <div>
+            <span class="pill pill-steady" id="spray-window-pill" style="margin-top:4px;">Awaiting Delta-T</span>
+          </div>
+          <div class="dt-wrap">
+            <div class="dt-track" aria-label="Delta-T spray zones from 0 to 14 degrees Celsius">
+              <div class="dt-seg-inv"></div>
+              <div class="dt-seg-ideal"></div>
+              <div class="dt-seg-marg"></div>
+              <div class="dt-seg-dry"></div>
+              <div class="dt-dot" id="dt-dot" style="left:0%;"></div>
+            </div>
+            <div class="dt-scale">
+              <span style="left:0;">0°</span>
+              <span style="left:14.3%; transform:translateX(-50%);">2°</span>
+              <span style="left:57.1%; transform:translateX(-50%);">8°</span>
+              <span style="left:71.4%; transform:translateX(-50%);">10°</span>
+              <span style="right:0;">14°C</span>
+            </div>
+          </div>
+          <div class="ag-sub" id="spray-action-tip" style="margin-top:6px;">Waiting for live temperature and humidity readings.</div>
         </div>
+        <details class="dt-guide">
+          <summary>How to use Delta-T</summary>
+          <div class="dt-guide-body">
+            <strong>Delta-T</strong> is air temperature minus wet-bulb temperature — it measures how fast spray droplets evaporate before hitting the leaf.
+            <ul>
+              <li><strong>&lt; 2 °C (Avoid):</strong> Surface inversion / off-target drift risk — tiny droplets stay suspended.</li>
+              <li><strong>2–8 °C (Ideal):</strong> Best droplet survival and low drift.</li>
+              <li><strong>8–10 °C (Marginal):</strong> Rising evaporation — step up to coarser nozzles, higher water rate, and low boom.</li>
+              <li><strong>&gt; 10 °C (Stop):</strong> Too dry — droplets evaporate mid-air before uptake.</li>
+            </ul>
+            <span>Always combine Delta-T with steady paddock wind (3–15 km/h), wind direction, and chemical label limits.</span>
+          </div>
+        </details>
       </div>
 
       <div class="ag-card" id="card-humidity">
@@ -1215,6 +1341,19 @@
         else if (spray.status === "too_dry") sprayCls = "pill-alert";
         sprayPill.className = "pill " + sprayCls;
         sprayPill.textContent = spray.label || "Awaiting Delta-T";
+
+        if (cur.delta_t_c !== null && cur.delta_t_c !== undefined) {
+          const dtPct = clamp((Number(cur.delta_t_c) / 14) * 100, 2, 98);
+          document.getElementById("dt-dot").style.left = dtPct + "%";
+        }
+        const tipByStatus = {
+          inversion: "Surface inversion / off-target drift risk — wait for breeze & sun to lift Delta-T above 2 °C.",
+          ideal: "Best droplet survival and low drift — pair with 3–15 km/h steady wind and product label.",
+          marginal: "Rising evaporation — if spraying, step up to coarser nozzles, higher water rate, and low boom.",
+          too_dry: "Rapid droplet evaporation — hold off until cool morning or late afternoon conditions return.",
+        };
+        document.getElementById("spray-action-tip").textContent =
+          tipByStatus[spray.status] || "Waiting for live temperature and humidity readings.";
 
         document.getElementById("val-humidity").textContent = fmtNum(cur.humidity_rh, 1);
         document.getElementById("sub-humidity").textContent =
