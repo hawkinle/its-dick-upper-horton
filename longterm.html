@@ -315,12 +315,24 @@
       display: block;
     }
 
-    /* 4 Summary Cards */
+    /* 6 Summary Cards (3 per row on desktop) */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 14px;
       margin-bottom: 18px;
+    }
+
+    @media (max-width: 880px) {
+      .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 580px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     .card {
@@ -615,6 +627,37 @@
         <div class="card-footer" id="sub-extremes">Across logged months</div>
       </div>
 
+      <div class="card" id="card-frost-hot">
+        <div>
+          <div class="card-head">
+            <div class="card-label">Frost &amp; Heat Days</div>
+            <span class="card-badge" id="badge-frost-hot-year">Year</span>
+          </div>
+          <div class="mini-stats" style="margin-top: 4px;">
+            <div class="mini-stat">
+              <span class="mini-stat-k">Frost (&le;2 °C)</span>
+              <span class="mini-stat-v" id="val-frost-days">0</span>
+            </div>
+            <div class="mini-stat">
+              <span class="mini-stat-k">Hot (&ge;35 °C)</span>
+              <span class="mini-stat-v" id="val-hot-days">0</span>
+            </div>
+          </div>
+        </div>
+        <div class="card-footer" id="sub-frost-hot">Ground frost &amp; cattle heat-load counts</div>
+      </div>
+
+      <div class="card" id="card-gdd">
+        <div>
+          <div class="card-head">
+            <div class="card-label">Growing Degree Days</div>
+            <span class="card-badge">Base 10 °C</span>
+          </div>
+          <div class="card-value"><span id="val-gdd-ytd">--</span><span class="card-unit">GDD</span></div>
+        </div>
+        <div class="card-footer" id="sub-gdd">Pasture growth heat units</div>
+      </div>
+
       <div class="card" id="card-rain-ytd">
         <div>
           <div class="card-head">
@@ -626,15 +669,24 @@
         <div class="card-footer" id="sub-rain-ytd">Tipping gauge ready — awaiting GP14</div>
       </div>
 
-      <div class="card" id="card-rain-baseline">
+      <div class="card" id="card-rain-mode">
         <div>
           <div class="card-head">
-            <div class="card-label">Upper Horton Annual Avg</div>
-            <span class="card-badge">BOM Mean</span>
+            <div class="card-label">Mode &amp; Median Rain</div>
+            <span class="card-badge" id="badge-rain-baseline">688.2 mm avg</span>
           </div>
-          <div class="card-value"><span id="val-rain-annual-avg">688.2</span><span class="card-unit">mm</span></div>
+          <div class="mini-stats" style="margin-top: 4px;">
+            <div class="mini-stat">
+              <span class="mini-stat-k">Event Mode</span>
+              <span class="mini-stat-v" id="val-rain-event-mode">--</span>
+            </div>
+            <div class="mini-stat">
+              <span class="mini-stat-k">Monthly Med</span>
+              <span class="mini-stat-v" id="val-rain-median">--</span>
+            </div>
+          </div>
         </div>
-        <div class="card-footer" id="sub-rain-baseline">Current month average: --</div>
+        <div class="card-footer" id="sub-rain-baseline">Upper Horton BOM avg 688.2 mm/yr · Mode ready on GP14</div>
       </div>
 
       <div class="card" id="card-months-logged">
@@ -690,9 +742,16 @@
                 <th class="num">Min °C</th>
                 <th class="num">Mean °C</th>
                 <th class="num">Max °C</th>
+                <th class="num">Frost (&le;2°)</th>
+                <th class="num">Hot (&ge;35°)</th>
+                <th class="num">GDD 10°</th>
+                <th class="num">Min RH%</th>
+                <th class="num">Mean DP</th>
+                <th class="num">Mean dT</th>
+                <th class="num">Min–Max hPa</th>
                 <th class="num">Rain (mm)</th>
-                <th class="num">Avg Rain (mm)</th>
-                <th class="num">% of Avg</th>
+                <th class="num">Avg Rain</th>
+                <th class="num">% Avg</th>
                 <th class="num">Days</th>
               </tr>
             </thead>
@@ -797,6 +856,14 @@
             tempMin: row ? row.temp_min_c : null,
             tempMean: row ? row.temp_mean_c : null,
             tempMax: row ? row.temp_max_c : null,
+            frostDays: row && row.frost_days !== undefined ? row.frost_days : null,
+            hotDays: row && row.hot_days !== undefined ? row.hot_days : null,
+            gdd: row && row.gdd_base10 !== undefined ? row.gdd_base10 : null,
+            humMin: row && row.humidity_min_rh !== undefined ? row.humidity_min_rh : null,
+            dpMean: row && row.dew_point_mean_c !== undefined ? row.dew_point_mean_c : null,
+            dtMean: row && row.delta_t_mean_c !== undefined ? row.delta_t_mean_c : null,
+            pMin: row && row.pressure_min_hpa !== undefined ? row.pressure_min_hpa : null,
+            pMax: row && row.pressure_max_hpa !== undefined ? row.pressure_max_hpa : null,
             rain,
             avgRain,
             pct,
@@ -850,6 +917,28 @@
         document.getElementById("sub-extremes").textContent =
           activeMonths + " month" + (activeMonths === 1 ? "" : "s") + " recorded in " + year;
 
+        // Frost & Heat Days + Growing Degree Days (base 10 C)
+        document.getElementById("badge-frost-hot-year").textContent = year;
+        const frostTotal = series.reduce((acc, s) => acc + (s.frostDays || 0), 0);
+        const hotTotal = series.reduce((acc, s) => acc + (s.hotDays || 0), 0);
+        document.getElementById("val-frost-days").textContent = String(frostTotal);
+        document.getElementById("val-hot-days").textContent = String(hotTotal);
+
+        const gddRows = series.filter((s) => s.gdd !== null);
+        if (gddRows.length > 0) {
+          const gddTotal = gddRows.reduce((acc, s) => acc + s.gdd, 0);
+          document.getElementById("val-gdd-ytd").textContent = fmtNum(gddTotal, 1);
+          const curMonthNum = String(new Date().getMonth() + 1).padStart(2, "0");
+          const curGdd = series.find((s) => s.mm === curMonthNum);
+          document.getElementById("sub-gdd").textContent =
+            curGdd && curGdd.gdd !== null
+              ? curGdd.label + ": " + fmtNum(curGdd.gdd, 1) + " GDD · " + year + " cumulative"
+              : year + " cumulative pasture growth heat units";
+        } else {
+          document.getElementById("val-gdd-ytd").textContent = "--";
+          document.getElementById("sub-gdd").textContent = "Pasture growth heat units";
+        }
+
         // Rain YTD & gauge status
         const climate = data.climate || {};
         const isRainActive = climate.rain_gauge_status === "active";
@@ -883,14 +972,23 @@
             "Tipping gauge ready — awaiting " + (climate.rain_gauge_pin || "GP14");
         }
 
-        // Annual baseline card
+        // Mode & Median Rainfall card
         const annualAvg = climate.annual_avg_rain_mm || 688.2;
-        document.getElementById("val-rain-annual-avg").textContent = fmtNum(annualAvg, 1);
+        document.getElementById("badge-rain-baseline").textContent =
+          fmtNum(annualAvg, 1) + " mm avg";
+        document.getElementById("val-rain-event-mode").textContent =
+          climate.rain_event_mode_band || "--";
+        document.getElementById("val-rain-median").textContent =
+          climate.monthly_rain_median_mm !== null && climate.monthly_rain_median_mm !== undefined
+            ? fmtNum(climate.monthly_rain_median_mm, 1) + " mm"
+            : "--";
         const curIdx = new Date().getMonth();
         const curMm = String(curIdx + 1).padStart(2, "0");
         const curAvg = getAvgRainMap(data)[curMm];
         document.getElementById("sub-rain-baseline").textContent =
-          MONTHS[curIdx] + " average: " + fmtNum(curAvg, 1) + " mm";
+          climate.monthly_rain_mode_band
+            ? "Monthly mode: " + climate.monthly_rain_mode_band + " (" + (climate.wet_days || 0) + " wet days)"
+            : MONTHS[curIdx] + " avg: " + fmtNum(curAvg, 1) + " mm · Mode ready on " + (climate.rain_gauge_pin || "GP14");
 
         // Record coverage
         const totalMonths = (data.monthly || []).length;
@@ -1034,12 +1132,23 @@
         const tbody = document.getElementById("ledger-body");
         tbody.innerHTML = "";
         series.forEach((s) => {
+          const presRange =
+            s.pMin !== null && s.pMax !== null
+              ? fmtNum(s.pMin, 0) + "–" + fmtNum(s.pMax, 0)
+              : "--";
           const tr = document.createElement("tr");
           tr.innerHTML =
             "<td><strong>" + s.label + " " + year + "</strong></td>" +
             '<td class="num' + (s.tempMin === null ? " muted" : "") + '">' + fmtNum(s.tempMin, 1) + "</td>" +
             '<td class="num' + (s.tempMean === null ? " muted" : "") + '">' + fmtNum(s.tempMean, 1) + "</td>" +
             '<td class="num' + (s.tempMax === null ? " muted" : "") + '">' + fmtNum(s.tempMax, 1) + "</td>" +
+            '<td class="num' + (s.frostDays === null ? " muted" : "") + '">' + (s.frostDays !== null ? s.frostDays : "--") + "</td>" +
+            '<td class="num' + (s.hotDays === null ? " muted" : "") + '">' + (s.hotDays !== null ? s.hotDays : "--") + "</td>" +
+            '<td class="num' + (s.gdd === null ? " muted" : "") + '">' + fmtNum(s.gdd, 1) + "</td>" +
+            '<td class="num' + (s.humMin === null ? " muted" : "") + '">' + fmtNum(s.humMin, 1) + "</td>" +
+            '<td class="num' + (s.dpMean === null ? " muted" : "") + '">' + fmtNum(s.dpMean, 1) + "</td>" +
+            '<td class="num' + (s.dtMean === null ? " muted" : "") + '">' + fmtNum(s.dtMean, 1) + "</td>" +
+            '<td class="num' + (presRange === "--" ? " muted" : "") + '">' + presRange + "</td>" +
             '<td class="num' + (s.rain === null ? " muted" : "") + '">' + fmtNum(s.rain, 1) + "</td>" +
             '<td class="num">' + fmtNum(s.avgRain, 1) + "</td>" +
             '<td class="num' + (s.pct === null ? " muted" : "") + '">' + (s.pct !== null ? fmtNum(s.pct, 0) + "%" : "--") + "</td>" +

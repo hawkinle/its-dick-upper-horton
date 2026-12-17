@@ -331,6 +331,51 @@
       color: var(--ink);
     }
 
+    /* Live Paddock Conditions Strip (Delta-T Spray, Humidity, Dew Point) */
+    .ag-strip {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .ag-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .ag-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .ag-val {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+
+    .ag-sub {
+      font-size: 0.8rem;
+      color: var(--ink-secondary);
+    }
+
+    @media (max-width: 760px) {
+      .ag-strip {
+        grid-template-columns: 1fr;
+      }
+    }
+
     .pill {
       display: inline-flex;
       align-items: center;
@@ -734,6 +779,34 @@
       </div>
     </div>
 
+    <div class="ag-strip" id="paddock-strip">
+      <div class="ag-card" id="card-spray-window">
+        <div class="ag-row">
+          <span class="card-label">Spray Window (Delta-T)</span>
+          <span class="ag-val"><span id="val-delta-t">--</span><span class="card-unit">°C</span></span>
+        </div>
+        <div>
+          <span class="pill pill-steady" id="spray-window-pill" style="margin-top:2px;">Awaiting Delta-T</span>
+        </div>
+      </div>
+
+      <div class="ag-card" id="card-humidity">
+        <div class="ag-row">
+          <span class="card-label">Humidity</span>
+          <span class="ag-val"><span id="val-humidity">--</span><span class="card-unit">%</span></span>
+        </div>
+        <div class="ag-sub" id="sub-humidity">Today min: --</div>
+      </div>
+
+      <div class="ag-card" id="card-dew-point">
+        <div class="ag-row">
+          <span class="card-label">Dew Point</span>
+          <span class="ag-val"><span id="val-dew-point">--</span><span class="card-unit">°C</span></span>
+        </div>
+        <div class="ag-sub" id="sub-dew-point">Frost / overnight condensation threshold</div>
+      </div>
+    </div>
+
     <div id="status-banner" class="banner"></div>
 
     <section class="grid">
@@ -1131,6 +1204,25 @@
         const totalDays = (data.daily || []).length;
         document.getElementById("chip-days").textContent =
           totalDays + " day" + (totalDays === 1 ? "" : "s");
+
+        // Live Paddock Conditions: Delta-T Spray Window, Humidity, Dew Point
+        document.getElementById("val-delta-t").textContent = fmtNum(cur.delta_t_c, 1);
+        const spray = cur.spray_window || {};
+        const sprayPill = document.getElementById("spray-window-pill");
+        let sprayCls = "pill-steady";
+        if (spray.status === "ideal") sprayCls = "pill-rising";
+        else if (spray.status === "inversion" || spray.status === "marginal") sprayCls = "pill-falling";
+        else if (spray.status === "too_dry") sprayCls = "pill-alert";
+        sprayPill.className = "pill " + sprayCls;
+        sprayPill.textContent = spray.label || "Awaiting Delta-T";
+
+        document.getElementById("val-humidity").textContent = fmtNum(cur.humidity_rh, 1);
+        document.getElementById("sub-humidity").textContent =
+          cur.today_min_humidity_rh !== null && cur.today_min_humidity_rh !== undefined
+            ? "Today min: " + fmtNum(cur.today_min_humidity_rh, 1) + "%"
+            : "Today min: awaiting samples";
+
+        document.getElementById("val-dew-point").textContent = fmtNum(cur.dew_point_c, 1);
       }
 
       const tooltipStyle = {
