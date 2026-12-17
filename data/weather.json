@@ -4,16 +4,16 @@
     "location": "Upper Horton, NSW",
     "elevation_m": 384
   },
-  "generated_at": "2026-12-17T12:50:44.184209+11:00",
+  "generated_at": "2026-12-17T13:05:01.962137+11:00",
   "current": {
-    "temp_c": 27.22,
-    "temp_updated_at": "2026-12-17T12:50:35.871141+11:00",
+    "temp_c": 27.3,
+    "temp_updated_at": "2026-12-17T13:04:38.146491+11:00",
     "today_min_c": 26.94,
     "today_max_c": 29.17,
-    "pressure_sea_level_hpa": 1009.86,
-    "pressure_updated_at": "2026-12-17T12:50:35.871042+11:00",
+    "pressure_sea_level_hpa": 1009.7,
+    "pressure_updated_at": "2026-12-17T13:03:37.976645+11:00",
     "pressure_trend": {
-      "delta_3h_hpa": -0.5,
+      "delta_3h_hpa": -0.66,
       "direction": "steady",
       "label": "Steady",
       "alert": false
@@ -21,20 +21,20 @@
   },
   "summary": {
     "rolling_7d": {
-      "temp_mean_c": 27.27,
+      "temp_mean_c": 27.28,
       "temp_min_c": 26.94,
       "temp_max_c": 29.17,
       "days": 1
     },
     "current_month": {
-      "temp_mean_c": 27.27,
+      "temp_mean_c": 27.28,
       "temp_min_c": 26.94,
       "temp_max_c": 29.17,
       "days": 1,
       "month": "2026-12"
     },
     "rolling_30d": {
-      "temp_mean_c": 27.27,
+      "temp_mean_c": 27.28,
       "temp_min_c": 26.94,
       "temp_max_c": 29.17,
       "days": 1
@@ -44,22 +44,27 @@
     {
       "ts": "2026-12-17T12:00:00+11:00",
       "label": "12:00",
-      "hpa": 1010.23
+      "hpa": 1010.19
+    },
+    {
+      "ts": "2026-12-17T13:00:00+11:00",
+      "label": "13:00",
+      "hpa": 1009.72
     }
   ],
   "daily": [
     {
       "date": "2026-12-17",
-      "temp_mean_c": 27.27,
+      "temp_mean_c": 27.28,
       "temp_min_c": 26.94,
       "temp_max_c": 29.17,
-      "pressure_mean_hpa": 1010.23,
-      "samples": 45
+      "pressure_mean_hpa": 1010.15,
+      "samples": 58
     }
   ],
   "weekly": [
     {
-      "temp_mean_c": 27.27,
+      "temp_mean_c": 27.28,
       "temp_min_c": 26.94,
       "temp_max_c": 29.17,
       "days": 1,
@@ -69,7 +74,7 @@
   ],
   "monthly": [
     {
-      "temp_mean_c": 27.27,
+      "temp_mean_c": 27.28,
       "temp_min_c": 26.94,
       "temp_max_c": 29.17,
       "days": 1,
