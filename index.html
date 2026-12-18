@@ -8,6 +8,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <style>
     :root {
       --bg: #f5f4ef;
@@ -800,6 +802,42 @@
       text-decoration: underline;
     }
 
+    .radar-section {
+      margin-bottom: 18px;
+    }
+
+    .radar-map {
+      width: 100%;
+      height: 360px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      z-index: 1;
+    }
+
+    .radar-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .radar-time-pill {
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      color: var(--ink-secondary);
+    }
+
+    @media (max-width: 640px) {
+      .radar-map {
+        height: 290px;
+      }
+    }
+
     @media (max-width: 720px) {
       .stat-bar {
         grid-template-columns: repeat(2, 1fr);
@@ -1085,6 +1123,22 @@
         <div class="chart-box">
           <canvas id="pressureChart"></canvas>
         </div>
+      </div>
+    </section>
+
+    <section class="radar-section">
+      <div class="chart-card">
+        <div class="chart-head">
+          <div>
+            <h2 class="chart-title">Horton Valley Rain Radar</h2>
+            <p class="chart-sub">Live BOM radar mosaic centred on Upper Horton (-30.18°, 150.37°)</p>
+          </div>
+          <div class="radar-controls">
+            <span class="radar-time-pill" id="radar-time">Loading radar...</span>
+            <button type="button" class="toggle-btn active" id="radar-play-btn">Play</button>
+          </div>
+        </div>
+        <div id="horton-radar-map" class="radar-map" aria-label="Rain radar map centred on Upper Horton"></div>
       </div>
     </section>
 
@@ -1576,6 +1630,108 @@
 
       document.getElementById("refresh-btn").addEventListener("click", loadWeather);
       loadWeather();
+
+      // Horton Valley Rain Radar (Leaflet + RainViewer)
+      (function initRadar() {
+        const timeEl = document.getElementById("radar-time");
+        const playBtn = document.getElementById("radar-play-btn");
+        if (typeof L === "undefined") {
+          timeEl.textContent = "Map library unavailable";
+          return;
+        }
+
+        const UPPER_HORTON = [-30.18, 150.37];
+        const map = L.map("horton-radar-map", {
+          center: UPPER_HORTON,
+          zoom: 8,
+          scrollWheelZoom: false,
+        });
+
+        L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
+          maxZoom: 14,
+          attribution: "&copy; OpenStreetMap &copy; CARTO",
+        }).addTo(map);
+
+        L.circleMarker(UPPER_HORTON, {
+          radius: 6,
+          color: "#ffffff",
+          weight: 2,
+          fillColor: "#1f4d3c",
+          fillOpacity: 1,
+        })
+          .bindTooltip("Upper Horton (384 m)", { direction: "top" })
+          .addTo(map);
+
+        let frames = [];
+        let layers = [];
+        let idx = 0;
+        let timer = null;
+
+        function fmtRadarTime(ts) {
+          return new Date(ts * 1000).toLocaleTimeString(undefined, {
+            hour: "2-digit",
+            minute: "2-digit",
+          });
+        }
+
+        function showFrame(nextIdx) {
+          if (!frames.length) return;
+          layers.forEach((l, i) => {
+            l.setOpacity(i === nextIdx ? 0.68 : 0);
+          });
+          idx = nextIdx;
+          timeEl.textContent = fmtRadarTime(frames[idx].time);
+        }
+
+        function stopLoop() {
+          if (timer) {
+            clearInterval(timer);
+            timer = null;
+          }
+          playBtn.textContent = "Play";
+        }
+
+        function startLoop() {
+          if (frames.length < 2) return;
+          stopLoop();
+          playBtn.textContent = "Pause";
+          timer = setInterval(() => {
+            showFrame((idx + 1) % frames.length);
+          }, 650);
+        }
+
+        playBtn.addEventListener("click", () => {
+          if (timer) stopLoop();
+          else startLoop();
+        });
+
+        fetch("https://api.rainviewer.com/public/weather-maps.json", { cache: "no-store" })
+          .then((r) => {
+            if (!r.ok) throw new Error("HTTP " + r.status);
+            return r.json();
+          })
+          .then((rv) => {
+            const host = rv.host || "https://tilecache.rainviewer.com";
+            const past = (rv.radar && rv.radar.past) || [];
+            frames = past.slice(-12);
+            if (!frames.length) {
+              timeEl.textContent = "No radar frames";
+              return;
+            }
+            layers = frames.map((f) =>
+              L.tileLayer(`${host}${f.path}/256/{z}/{x}/{y}/2/1_1.png`, {
+                tileSize: 256,
+                opacity: 0,
+                zIndex: 100,
+                attribution: "Radar &copy; RainViewer / BOM",
+              }).addTo(map)
+            );
+            showFrame(frames.length - 1);
+          })
+          .catch(() => {
+            timeEl.textContent = "Radar feed unavailable";
+          });
+      })();
     })();
   </script>
 </body>
