@@ -4,23 +4,23 @@
     "location": "Upper Horton, NSW",
     "elevation_m": 384
   },
-  "generated_at": "2026-12-19T06:00:01.699276+11:00",
+  "generated_at": "2026-12-19T06:07:02.048871+11:00",
   "current": {
     "temp_c": 23.16,
-    "temp_updated_at": "2026-12-19T05:58:54.729686+11:00",
+    "temp_updated_at": "2026-12-19T06:06:56.125791+11:00",
     "today_min_c": 23.15,
     "today_max_c": 23.48,
-    "pressure_sea_level_hpa": 1013.26,
-    "pressure_updated_at": "2026-12-19T05:59:54.903835+11:00",
+    "pressure_sea_level_hpa": 1013.36,
+    "pressure_updated_at": "2026-12-19T06:06:56.125839+11:00",
     "pressure_trend": {
-      "delta_3h_hpa": 0.2,
+      "delta_3h_hpa": 0.38,
       "direction": "steady",
       "label": "Steady",
       "alert": false
     },
     "humidity_rh": 57.3,
     "today_min_humidity_rh": 54.6,
-    "dew_point_c": 14.25,
+    "dew_point_c": 14.26,
     "delta_t_c": 5.69,
     "spray_window": {
       "status": "ideal",
@@ -76,7 +76,7 @@
     {
       "ts": "2026-12-18T06:00:00+11:00",
       "label": "06:00",
-      "hpa": 1011.68
+      "hpa": 1011.7
     },
     {
       "ts": "2026-12-18T07:00:00+11:00",
@@ -192,6 +192,11 @@
       "ts": "2026-12-19T05:00:00+11:00",
       "label": "05:00",
       "hpa": 1012.94
+    },
+    {
+      "ts": "2026-12-19T06:00:00+11:00",
+      "label": "06:00",
+      "hpa": 1013.29
     }
   ],
   "daily": [
@@ -232,16 +237,16 @@
       "temp_mean_c": 23.33,
       "temp_min_c": 23.15,
       "temp_max_c": 23.48,
-      "pressure_mean_hpa": 1013.72,
+      "pressure_mean_hpa": 1013.71,
       "pressure_min_hpa": 1012.5,
       "pressure_max_hpa": 1015.78,
       "humidity_mean_rh": 56.4,
       "humidity_min_rh": 54.6,
       "dew_point_mean_c": 14.16,
-      "delta_t_mean_c": 5.86,
+      "delta_t_mean_c": 5.85,
       "gdd_base10": 13.31,
       "rainfall_mm": null,
-      "samples": 121
+      "samples": 125
     }
   ],
   "weekly": [
@@ -272,7 +277,7 @@
       "humidity_min_rh": 35.5,
       "humidity_mean_rh": 48.7,
       "dew_point_mean_c": 13.7,
-      "delta_t_mean_c": 7.5
+      "delta_t_mean_c": 7.4
     }
   ]
 }
