@@ -4,23 +4,23 @@
     "location": "Upper Horton, NSW",
     "elevation_m": 384
   },
-  "generated_at": "2026-12-18T21:42:01.568774+11:00",
+  "generated_at": "2026-12-18T21:49:01.849744+11:00",
   "current": {
-    "temp_c": 23.77,
-    "temp_updated_at": "2026-12-18T21:37:27.126708+11:00",
+    "temp_c": 23.73,
+    "temp_updated_at": "2026-12-18T21:48:29.049555+11:00",
     "today_min_c": 23.68,
     "today_max_c": 27.82,
-    "pressure_sea_level_hpa": 1015.16,
-    "pressure_updated_at": "2026-12-18T21:41:27.825138+11:00",
+    "pressure_sea_level_hpa": 1015.26,
+    "pressure_updated_at": "2026-12-18T21:47:28.874725+11:00",
     "pressure_trend": {
-      "delta_3h_hpa": 2.82,
+      "delta_3h_hpa": 2.99,
       "direction": "rising",
       "label": "Rising",
       "alert": false
     },
     "humidity_rh": 55.2,
     "today_min_humidity_rh": 35.7,
-    "dew_point_c": 14.26,
+    "dew_point_c": 14.21,
     "delta_t_c": 6.06,
     "spray_window": {
       "status": "ideal",
@@ -186,7 +186,7 @@
     {
       "ts": "2026-12-18T21:00:00+11:00",
       "label": "21:00",
-      "hpa": 1014.03
+      "hpa": 1014.19
     }
   ],
   "daily": [
@@ -208,19 +208,19 @@
     },
     {
       "date": "2026-12-18",
-      "temp_mean_c": 25.11,
+      "temp_mean_c": 25.1,
       "temp_min_c": 23.68,
       "temp_max_c": 27.82,
-      "pressure_mean_hpa": 1011.31,
+      "pressure_mean_hpa": 1011.34,
       "pressure_min_hpa": 1009.47,
-      "pressure_max_hpa": 1015.16,
+      "pressure_max_hpa": 1015.28,
       "humidity_mean_rh": 48.2,
       "humidity_min_rh": 35.7,
       "dew_point_mean_c": 13.15,
       "delta_t_mean_c": 7.4,
       "gdd_base10": 15.75,
       "rainfall_mm": null,
-      "samples": 946
+      "samples": 952
     }
   ],
   "weekly": [
@@ -247,7 +247,7 @@
       "hot_days": 0,
       "gdd_base10": 33.2,
       "pressure_min_hpa": 1005.37,
-      "pressure_max_hpa": 1015.16,
+      "pressure_max_hpa": 1015.28,
       "humidity_min_rh": 35.5,
       "humidity_mean_rh": 44.5,
       "dew_point_mean_c": 13.5,
