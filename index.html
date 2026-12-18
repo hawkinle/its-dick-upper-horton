@@ -838,6 +838,68 @@
       }
     }
 
+    .forecast-section {
+      margin-bottom: 18px;
+    }
+
+    .forecast-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .forecast-day {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .forecast-day-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+    }
+
+    .forecast-icon {
+      font-size: 1.25rem;
+      line-height: 1;
+    }
+
+    .forecast-temps {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .forecast-temps span {
+      color: var(--ink-secondary);
+      font-weight: 500;
+      font-size: 0.82rem;
+    }
+
+    .forecast-yarn {
+      font-size: 0.76rem;
+      line-height: 1.35;
+      color: var(--ink-secondary);
+    }
+
+    @media (max-width: 980px) {
+      .forecast-grid {
+        grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      }
+    }
+
     @media (max-width: 720px) {
       .stat-bar {
         grid-template-columns: repeat(2, 1fr);
@@ -910,6 +972,38 @@
       <a class="nav-tab active" href="./index.html">Live &amp; Recent</a>
       <a class="nav-tab" href="./longterm.html">Long-Term &amp; Rainfall</a>
     </nav>
+
+    <section class="radar-section">
+      <div class="chart-card">
+        <div class="chart-head">
+          <div>
+            <h2 class="chart-title">Horton Valley Rain Radar</h2>
+            <p class="chart-sub">Live BOM radar mosaic centred on Upper Horton (-30.18°, 150.37°)</p>
+          </div>
+          <div class="radar-controls">
+            <span class="radar-time-pill" id="radar-time">Loading radar...</span>
+            <button type="button" class="toggle-btn active" id="radar-play-btn">Play</button>
+          </div>
+        </div>
+        <div id="horton-radar-map" class="radar-map" aria-label="Rain radar map centred on Upper Horton"></div>
+      </div>
+    </section>
+
+    <section class="forecast-section">
+      <div class="chart-card">
+        <div class="chart-head">
+          <div>
+            <h2 class="chart-title">7-Day Bush Telegraph Forecast</h2>
+            <p class="chart-sub">Completely random &amp; 100% unscientific Horton Valley yarn</p>
+          </div>
+          <div class="radar-controls">
+            <span class="radar-time-pill">Zero BOM Science</span>
+            <button type="button" class="toggle-btn active" id="reroll-forecast-btn">Spin Another Yarn</button>
+          </div>
+        </div>
+        <div class="forecast-grid" id="bush-forecast-grid"></div>
+      </div>
+    </section>
 
     <div class="stat-bar" id="quick-ribbon">
       <div class="stat-cell">
@@ -1123,22 +1217,6 @@
         <div class="chart-box">
           <canvas id="pressureChart"></canvas>
         </div>
-      </div>
-    </section>
-
-    <section class="radar-section">
-      <div class="chart-card">
-        <div class="chart-head">
-          <div>
-            <h2 class="chart-title">Horton Valley Rain Radar</h2>
-            <p class="chart-sub">Live BOM radar mosaic centred on Upper Horton (-30.18°, 150.37°)</p>
-          </div>
-          <div class="radar-controls">
-            <span class="radar-time-pill" id="radar-time">Loading radar...</span>
-            <button type="button" class="toggle-btn active" id="radar-play-btn">Play</button>
-          </div>
-        </div>
-        <div id="horton-radar-map" class="radar-map" aria-label="Rain radar map centred on Upper Horton"></div>
       </div>
     </section>
 
@@ -1733,6 +1811,55 @@
           .catch(() => {
             timeEl.textContent = "Radar feed unavailable";
           });
+      })();
+
+      // 7-Day Random Aussie Bush Forecast
+      (function initBushForecast() {
+        const yarns = [
+          { icon: "☀️", min: [16, 20], max: [34, 39], text: "Proper stinker — hot enough to fry eggs on the ute bonnet." },
+          { icon: "🌦️", min: [14, 18], max: [26, 31], text: "Couple of spit-spots — barely enough to settle the bull dust." },
+          { icon: "⛈️", min: [15, 19], max: [29, 34], text: "Big storm building off Kaputar — tie down the trampoline." },
+          { icon: "💨", min: [11, 15], max: [24, 29], text: "Blowing a gale down the valley — kelpie's ears are pinned back." },
+          { icon: "🌤️", min: [12, 16], max: [25, 29], text: "Absolute ripper of a day for fencing — get into it early." },
+          { icon: "🔥", min: [18, 22], max: [36, 41], text: "Sweating like a shearer in a tin shed — stay in the shade." },
+          { icon: "🌧️", min: [13, 17], max: [22, 26], text: "Good steady soaking rain — put the billy on and watch the grass grow." },
+          { icon: "🌫️", min: [8, 12], max: [21, 25], text: "Crisp start — brass monkey weather till 9am, then a corker." },
+          { icon: "🥵", min: [17, 21], max: [32, 36], text: "Muggier than a wet cattle dog in the cab — flies are feral." },
+          { icon: "☁️", min: [13, 17], max: [24, 28], text: "All thunder and no trousers — clouds teasing the creek all arvo." },
+          { icon: "🌈", min: [14, 18], max: [25, 29], text: "Quick afternoon shower, then a bloody beaut sunset over the ridge." },
+          { icon: "🌬️", min: [10, 14], max: [23, 27], text: "Dry westerly all day — keep the matches in your pocket." },
+        ];
+
+        const randInt = (lo, hi) => Math.floor(Math.random() * (hi - lo + 1)) + lo;
+
+        function renderBushForecast() {
+          const grid = document.getElementById("bush-forecast-grid");
+          if (!grid) return;
+          const pool = [...yarns].sort(() => Math.random() - 0.5);
+          const now = new Date();
+          grid.innerHTML = "";
+          for (let i = 0; i < 7; i++) {
+            const d = new Date(now);
+            d.setDate(now.getDate() + i);
+            const dayLabel =
+              i === 0
+                ? "Today"
+                : d.toLocaleDateString(undefined, { weekday: "short", day: "numeric" });
+            const item = pool[i % pool.length];
+            const lo = randInt(item.min[0], item.min[1]);
+            const hi = randInt(item.max[0], item.max[1]);
+            const card = document.createElement("div");
+            card.className = "forecast-day";
+            card.innerHTML =
+              `<div class="forecast-day-head"><span>${dayLabel}</span><span class="forecast-icon">${item.icon}</span></div>` +
+              `<div class="forecast-temps">${hi}° <span>/ ${lo}°</span></div>` +
+              `<div class="forecast-yarn">${item.text}</div>`;
+            grid.appendChild(card);
+          }
+        }
+
+        document.getElementById("reroll-forecast-btn").addEventListener("click", renderBushForecast);
+        renderBushForecast();
       })();
     })();
   </script>
