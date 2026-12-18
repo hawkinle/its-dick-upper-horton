@@ -832,6 +832,10 @@
       color: var(--ink-secondary);
     }
 
+    #card-current-temp {
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.8s ease, background 0.8s ease;
+    }
+
     @media (max-width: 640px) {
       .radar-map {
         height: 290px;
@@ -913,6 +917,10 @@
       }
     }
 
+    #card-current-temp {
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.8s ease, background 0.8s ease;
+    }
+
     @media (max-width: 640px) {
       .hero {
         padding: 20px;
@@ -972,117 +980,6 @@
       <a class="nav-tab active" href="./index.html">Live &amp; Recent</a>
       <a class="nav-tab" href="./longterm.html">Long-Term &amp; Rainfall</a>
     </nav>
-
-    <section class="radar-section">
-      <div class="chart-card">
-        <div class="chart-head">
-          <div>
-            <h2 class="chart-title">Horton Valley Rain Radar</h2>
-            <p class="chart-sub">Live BOM radar mosaic centred on Upper Horton (-30.18°, 150.37°)</p>
-          </div>
-          <div class="radar-controls">
-            <span class="radar-time-pill" id="radar-time">Loading radar...</span>
-            <button type="button" class="toggle-btn active" id="radar-play-btn">Play</button>
-          </div>
-        </div>
-        <div id="horton-radar-map" class="radar-map" aria-label="Rain radar map centred on Upper Horton"></div>
-      </div>
-    </section>
-
-    <section class="forecast-section">
-      <div class="chart-card">
-        <div class="chart-head">
-          <div>
-            <h2 class="chart-title">7-Day Horton Valley Forecast</h2>
-            <p class="chart-sub">Real model forecast for Upper Horton (-30.18°, 150.37°) · Aussie bush translation</p>
-          </div>
-          <div class="radar-controls">
-            <span class="radar-time-pill" id="forecast-source-pill">Loading forecast...</span>
-            <button type="button" class="toggle-btn active" id="reroll-forecast-btn">Spin Another Yarn</button>
-          </div>
-        </div>
-        <div class="forecast-grid" id="bush-forecast-grid"></div>
-      </div>
-    </section>
-
-    <div class="stat-bar" id="quick-ribbon">
-      <div class="stat-cell">
-        <span class="stat-k">Barometer Zone</span>
-        <span class="stat-v" id="chip-baro-zone">--</span>
-      </div>
-      <div class="stat-cell">
-        <span class="stat-k">Today's Swing</span>
-        <span class="stat-v" id="chip-swing">--</span>
-      </div>
-      <div class="stat-cell">
-        <span class="stat-k">Elevation</span>
-        <span class="stat-v" id="chip-elev">384 m ASL</span>
-      </div>
-      <div class="stat-cell">
-        <span class="stat-k">History Logged</span>
-        <span class="stat-v" id="chip-days">--</span>
-      </div>
-    </div>
-
-    <div class="ag-strip" id="paddock-strip">
-      <div class="ag-card" id="card-spray-window">
-        <div>
-          <div class="ag-row">
-            <span class="card-label">Spray Window (Delta-T)</span>
-            <span class="ag-val"><span id="val-delta-t">--</span><span class="card-unit">°C</span></span>
-          </div>
-          <div>
-            <span class="pill pill-steady" id="spray-window-pill" style="margin-top:4px;">Awaiting Delta-T</span>
-          </div>
-          <div class="dt-wrap">
-            <div class="dt-track" aria-label="Delta-T spray zones from 0 to 14 degrees Celsius">
-              <div class="dt-seg-inv"></div>
-              <div class="dt-seg-ideal"></div>
-              <div class="dt-seg-marg"></div>
-              <div class="dt-seg-dry"></div>
-              <div class="dt-dot" id="dt-dot" style="left:0%;"></div>
-            </div>
-            <div class="dt-scale">
-              <span style="left:0;">0°</span>
-              <span style="left:14.3%; transform:translateX(-50%);">2°</span>
-              <span style="left:57.1%; transform:translateX(-50%);">8°</span>
-              <span style="left:71.4%; transform:translateX(-50%);">10°</span>
-              <span style="right:0;">14°C</span>
-            </div>
-          </div>
-          <div class="ag-sub" id="spray-action-tip" style="margin-top:6px;">Waiting for live temperature and humidity readings.</div>
-        </div>
-        <details class="dt-guide">
-          <summary>How to use Delta-T</summary>
-          <div class="dt-guide-body">
-            <strong>Delta-T</strong> is air temperature minus wet-bulb temperature — it measures how fast spray droplets evaporate before hitting the leaf.
-            <ul>
-              <li><strong>&lt; 2 °C (Avoid):</strong> Surface inversion / off-target drift risk — tiny droplets stay suspended.</li>
-              <li><strong>2–8 °C (Ideal):</strong> Best droplet survival and low drift.</li>
-              <li><strong>8–10 °C (Marginal):</strong> Rising evaporation — step up to coarser nozzles, higher water rate, and low boom.</li>
-              <li><strong>&gt; 10 °C (Stop):</strong> Too dry — droplets evaporate mid-air before uptake.</li>
-            </ul>
-            <span>Always combine Delta-T with steady paddock wind (3–15 km/h), wind direction, and chemical label limits.</span>
-          </div>
-        </details>
-      </div>
-
-      <div class="ag-card" id="card-humidity">
-        <div class="ag-row">
-          <span class="card-label">Humidity</span>
-          <span class="ag-val"><span id="val-humidity">--</span><span class="card-unit">%</span></span>
-        </div>
-        <div class="ag-sub" id="sub-humidity">Today min: --</div>
-      </div>
-
-      <div class="ag-card" id="card-dew-point">
-        <div class="ag-row">
-          <span class="card-label">Dew Point</span>
-          <span class="ag-val"><span id="val-dew-point">--</span><span class="card-unit">°C</span></span>
-        </div>
-        <div class="ag-sub" id="sub-dew-point">Frost / overnight condensation threshold</div>
-      </div>
-    </div>
 
     <div id="status-banner" class="banner"></div>
 
@@ -1186,6 +1083,117 @@
         <div class="card-footer">
           <span id="sub-monthly-temp">Current calendar month</span>
         </div>
+      </div>
+    </section>
+
+    <div class="stat-bar" id="quick-ribbon">
+      <div class="stat-cell">
+        <span class="stat-k">Barometer Zone</span>
+        <span class="stat-v" id="chip-baro-zone">--</span>
+      </div>
+      <div class="stat-cell">
+        <span class="stat-k">Today's Swing</span>
+        <span class="stat-v" id="chip-swing">--</span>
+      </div>
+      <div class="stat-cell">
+        <span class="stat-k">Elevation</span>
+        <span class="stat-v" id="chip-elev">384 m ASL</span>
+      </div>
+      <div class="stat-cell">
+        <span class="stat-k">History Logged</span>
+        <span class="stat-v" id="chip-days">--</span>
+      </div>
+    </div>
+
+    <div class="ag-strip" id="paddock-strip">
+      <div class="ag-card" id="card-spray-window">
+        <div>
+          <div class="ag-row">
+            <span class="card-label">Spray Window (Delta-T)</span>
+            <span class="ag-val"><span id="val-delta-t">--</span><span class="card-unit">°C</span></span>
+          </div>
+          <div>
+            <span class="pill pill-steady" id="spray-window-pill" style="margin-top:4px;">Awaiting Delta-T</span>
+          </div>
+          <div class="dt-wrap">
+            <div class="dt-track" aria-label="Delta-T spray zones from 0 to 14 degrees Celsius">
+              <div class="dt-seg-inv"></div>
+              <div class="dt-seg-ideal"></div>
+              <div class="dt-seg-marg"></div>
+              <div class="dt-seg-dry"></div>
+              <div class="dt-dot" id="dt-dot" style="left:0%;"></div>
+            </div>
+            <div class="dt-scale">
+              <span style="left:0;">0°</span>
+              <span style="left:14.3%; transform:translateX(-50%);">2°</span>
+              <span style="left:57.1%; transform:translateX(-50%);">8°</span>
+              <span style="left:71.4%; transform:translateX(-50%);">10°</span>
+              <span style="right:0;">14°C</span>
+            </div>
+          </div>
+          <div class="ag-sub" id="spray-action-tip" style="margin-top:6px;">Waiting for live temperature and humidity readings.</div>
+        </div>
+        <details class="dt-guide">
+          <summary>How to use Delta-T</summary>
+          <div class="dt-guide-body">
+            <strong>Delta-T</strong> is air temperature minus wet-bulb temperature — it measures how fast spray droplets evaporate before hitting the leaf.
+            <ul>
+              <li><strong>&lt; 2 °C (Avoid):</strong> Surface inversion / off-target drift risk — tiny droplets stay suspended.</li>
+              <li><strong>2–8 °C (Ideal):</strong> Best droplet survival and low drift.</li>
+              <li><strong>8–10 °C (Marginal):</strong> Rising evaporation — step up to coarser nozzles, higher water rate, and low boom.</li>
+              <li><strong>&gt; 10 °C (Stop):</strong> Too dry — droplets evaporate mid-air before uptake.</li>
+            </ul>
+            <span>Always combine Delta-T with steady paddock wind (3–15 km/h), wind direction, and chemical label limits.</span>
+          </div>
+        </details>
+      </div>
+
+      <div class="ag-card" id="card-humidity">
+        <div class="ag-row">
+          <span class="card-label">Humidity</span>
+          <span class="ag-val"><span id="val-humidity">--</span><span class="card-unit">%</span></span>
+        </div>
+        <div class="ag-sub" id="sub-humidity">Today min: --</div>
+      </div>
+
+      <div class="ag-card" id="card-dew-point">
+        <div class="ag-row">
+          <span class="card-label">Dew Point</span>
+          <span class="ag-val"><span id="val-dew-point">--</span><span class="card-unit">°C</span></span>
+        </div>
+        <div class="ag-sub" id="sub-dew-point">Frost / overnight condensation threshold</div>
+      </div>
+    </div>
+
+    <section class="radar-section">
+      <div class="chart-card">
+        <div class="chart-head">
+          <div>
+            <h2 class="chart-title">Horton Valley Rain Radar</h2>
+            <p class="chart-sub">Live BOM radar mosaic centred on Upper Horton (-30.18°, 150.37°)</p>
+          </div>
+          <div class="radar-controls">
+            <span class="radar-time-pill" id="radar-time">Loading radar...</span>
+            <button type="button" class="toggle-btn active" id="radar-play-btn">Play</button>
+          </div>
+        </div>
+        <div id="horton-radar-map" class="radar-map" aria-label="Rain radar map centred on Upper Horton"></div>
+      </div>
+    </section>
+
+    <section class="forecast-section">
+      <div class="chart-card">
+        <div class="chart-head">
+          <div>
+            <h2 class="chart-title">7-Day Horton Valley Forecast</h2>
+            <p class="chart-sub">Real model forecast for Upper Horton (-30.18°, 150.37°) · Aussie bush translation</p>
+          </div>
+          <div class="radar-controls">
+            <span class="radar-time-pill" id="forecast-source-pill">Loading forecast...</span>
+            <button type="button" class="toggle-btn active" id="reroll-forecast-btn">Spin Another Yarn</button>
+          </div>
+        </div>
+        <div class="forecast-grid" id="bush-forecast-grid"></div>
       </div>
     </section>
 
@@ -1387,6 +1395,35 @@
           const tv = Number(cur.temp_c);
           feelEl.textContent =
             tv >= 32 ? "Hot" : tv >= 24 ? "Warm" : tv >= 12 ? "Mild" : "Cool";
+
+          // Smooth blue -> teal -> sage -> amber -> red gradient for #card-current-temp
+          const stops = [
+            { t: 4,  bg: [224, 240, 254], bd: [147, 197, 253], ac: [29, 78, 216] },
+            { t: 13, bg: [226, 246, 243], bd: [125, 211, 192], ac: [15, 118, 110] },
+            { t: 22, bg: [243, 247, 232], bd: [204, 219, 168], ac: [63, 98, 18] },
+            { t: 30, bg: [254, 241, 220], bd: [245, 192, 122], ac: [180, 83, 9] },
+            { t: 38, bg: [253, 228, 228], bd: [241, 153, 153], ac: [185, 28, 28] },
+          ];
+          const mix = (a, b, f) => Math.round(a + (b - a) * f);
+          let s0 = stops[0], s1 = stops[stops.length - 1], f = 0;
+          if (tv <= stops[0].t) { s0 = s1 = stops[0]; }
+          else if (tv >= s1.t) { s0 = s1; }
+          else {
+            for (let i = 0; i < stops.length - 1; i++) {
+              if (tv >= stops[i].t && tv <= stops[i + 1].t) {
+                s0 = stops[i]; s1 = stops[i + 1];
+                f = (tv - s0.t) / (s1.t - s0.t);
+                break;
+              }
+            }
+          }
+          const rgb = (k) => `rgb(${mix(s0[k][0], s1[k][0], f)}, ${mix(s0[k][1], s1[k][1], f)}, ${mix(s0[k][2], s1[k][2], f)})`;
+          const cardEl = document.getElementById("card-current-temp");
+          cardEl.style.background = `linear-gradient(155deg, #ffffff 10%, ${rgb("bg")} 100%)`;
+          cardEl.style.borderColor = rgb("bd");
+          document.getElementById("val-current-temp").style.color = rgb("ac");
+          feelEl.style.background = rgb("bg");
+          feelEl.style.color = rgb("ac");
         }
 
         const tMin = cur.today_min_c;
