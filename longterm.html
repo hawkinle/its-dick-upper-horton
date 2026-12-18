@@ -534,6 +534,56 @@
       text-decoration: underline;
     }
 
+    .dt-guide {
+      margin-top: 6px;
+      border-top: 1px solid #f0ede6;
+      padding-top: 8px;
+      font-size: 0.79rem;
+      color: var(--ink-secondary);
+    }
+
+    .dt-guide summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--accent);
+      list-style: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .dt-guide summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .dt-guide summary::before {
+      content: "▸";
+      font-size: 0.72rem;
+      transition: transform 0.2s ease;
+    }
+
+    .dt-guide[open] summary::before {
+      transform: rotate(90deg);
+    }
+
+    .dt-guide-body {
+      margin-top: 8px;
+      background: var(--surface-muted);
+      border: 1px solid #ebe8e0;
+      border-radius: 10px;
+      padding: 10px 12px;
+      line-height: 1.48;
+    }
+
+    .dt-guide-body ul {
+      margin: 6px 0;
+      padding-left: 16px;
+    }
+
+    .dt-guide-body li {
+      margin-bottom: 3px;
+    }
+
     @media (max-width: 640px) {
       .hero {
         padding: 20px;
@@ -656,6 +706,18 @@
           <div class="card-value"><span id="val-gdd-ytd">--</span><span class="card-unit">GDD</span></div>
         </div>
         <div class="card-footer" id="sub-gdd">Pasture growth heat units</div>
+        <details class="dt-guide">
+          <summary>How to use GDD</summary>
+          <div class="dt-guide-body">
+            <strong>Growing Degree Days</strong> accumulate daily warmth above <strong>10 °C</strong>: <code>max(0, (min + max)/2 &minus; 10)</code> — the threshold where warm-season grasses (buffel, Rhodes, kikuyu, panic) actively grow.
+            <ul>
+              <li><strong>0 GDD/day:</strong> Daily mean &le; 10 °C — summer pasture dormant.</li>
+              <li><strong>100–150 GDD:</strong> Typical summer grazing rotation recovery window.</li>
+              <li><strong>300–500 GDD:</strong> Strong vegetative flush after spring break or rain.</li>
+            </ul>
+            <span><strong>Moisture check:</strong> Heat alone won't grow feed — always read GDD alongside recent rainfall and soil moisture.</span>
+          </div>
+        </details>
       </div>
 
       <div class="card" id="card-rain-ytd">
