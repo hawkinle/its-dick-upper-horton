@@ -4,24 +4,24 @@
     "location": "Upper Horton, NSW",
     "elevation_m": 384
   },
-  "generated_at": "2026-12-18T11:07:01.388698+11:00",
+  "generated_at": "2026-12-18T11:14:01.532600+11:00",
   "current": {
-    "temp_c": 25.39,
-    "temp_updated_at": "2026-12-18T11:06:36.836962+11:00",
+    "temp_c": 25.2,
+    "temp_updated_at": "2026-12-18T11:13:38.060561+11:00",
     "today_min_c": 23.87,
     "today_max_c": 25.82,
-    "pressure_sea_level_hpa": 1012.07,
-    "pressure_updated_at": "2026-12-18T11:06:36.837077+11:00",
+    "pressure_sea_level_hpa": 1012.02,
+    "pressure_updated_at": "2026-12-18T11:13:38.060637+11:00",
     "pressure_trend": {
-      "delta_3h_hpa": -0.39,
+      "delta_3h_hpa": -0.46,
       "direction": "steady",
       "label": "Steady",
       "alert": false
     },
-    "humidity_rh": 37.8,
-    "today_min_humidity_rh": 37.8,
-    "dew_point_c": 9.97,
-    "delta_t_c": 9.07,
+    "humidity_rh": 37.6,
+    "today_min_humidity_rh": 37.5,
+    "dew_point_c": 9.73,
+    "delta_t_c": 9.06,
     "spray_window": {
       "status": "marginal",
       "label": "Marginal \u2014 caution (8\u201310 \u00b0C)"
@@ -193,19 +193,19 @@
     },
     {
       "date": "2026-12-18",
-      "temp_mean_c": 24.55,
+      "temp_mean_c": 24.56,
       "temp_min_c": 23.87,
       "temp_max_c": 25.82,
-      "pressure_mean_hpa": 1011.14,
+      "pressure_mean_hpa": 1011.16,
       "pressure_min_hpa": 1009.47,
       "pressure_max_hpa": 1012.71,
-      "humidity_mean_rh": 51.4,
-      "humidity_min_rh": 37.8,
-      "dew_point_mean_c": 13.72,
-      "delta_t_mean_c": 6.82,
+      "humidity_mean_rh": 51.2,
+      "humidity_min_rh": 37.5,
+      "dew_point_mean_c": 13.67,
+      "delta_t_mean_c": 6.84,
       "gdd_base10": 14.84,
       "rainfall_mm": null,
-      "samples": 462
+      "samples": 469
     }
   ],
   "weekly": [
@@ -234,7 +234,7 @@
       "pressure_min_hpa": 1005.37,
       "pressure_max_hpa": 1012.71,
       "humidity_min_rh": 35.5,
-      "humidity_mean_rh": 46.1,
+      "humidity_mean_rh": 46.0,
       "dew_point_mean_c": 13.8,
       "delta_t_mean_c": 8.0
     }
