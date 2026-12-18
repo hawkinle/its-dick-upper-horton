@@ -1721,6 +1721,8 @@
             layers = frames.map((f) =>
               L.tileLayer(`${host}${f.path}/256/{z}/{x}/{y}/2/1_1.png`, {
                 tileSize: 256,
+                maxNativeZoom: 7,
+                maxZoom: 12,
                 opacity: 0,
                 zIndex: 100,
                 attribution: "Radar &copy; RainViewer / BOM",
