@@ -1647,9 +1647,9 @@
           scrollWheelZoom: false,
         });
 
-        L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
+        L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}", {
           maxZoom: 14,
-          attribution: "&copy; OpenStreetMap &copy; CARTO",
+          attribution: "Tiles &copy; Esri",
         }).addTo(map);
 
         L.circleMarker(UPPER_HORTON, {
