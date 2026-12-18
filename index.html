@@ -993,11 +993,11 @@
       <div class="chart-card">
         <div class="chart-head">
           <div>
-            <h2 class="chart-title">7-Day Bush Telegraph Forecast</h2>
-            <p class="chart-sub">Completely random &amp; 100% unscientific Horton Valley yarn</p>
+            <h2 class="chart-title">7-Day Horton Valley Forecast</h2>
+            <p class="chart-sub">Real model forecast for Upper Horton (-30.18°, 150.37°) · Aussie bush translation</p>
           </div>
           <div class="radar-controls">
-            <span class="radar-time-pill">Zero BOM Science</span>
+            <span class="radar-time-pill" id="forecast-source-pill">Loading forecast...</span>
             <button type="button" class="toggle-btn active" id="reroll-forecast-btn">Spin Another Yarn</button>
           </div>
         </div>
@@ -1813,53 +1813,129 @@
           });
       })();
 
-      // 7-Day Random Aussie Bush Forecast
+      // 7-Day Real Forecast + Iconic Aussie Bush Yarns
       (function initBushForecast() {
-        const yarns = [
-          { icon: "☀️", min: [16, 20], max: [34, 39], text: "Proper stinker — hot enough to fry eggs on the ute bonnet." },
-          { icon: "🌦️", min: [14, 18], max: [26, 31], text: "Couple of spit-spots — barely enough to settle the bull dust." },
-          { icon: "⛈️", min: [15, 19], max: [29, 34], text: "Big storm building off Kaputar — tie down the trampoline." },
-          { icon: "💨", min: [11, 15], max: [24, 29], text: "Blowing a gale down the valley — kelpie's ears are pinned back." },
-          { icon: "🌤️", min: [12, 16], max: [25, 29], text: "Absolute ripper of a day for fencing — get into it early." },
-          { icon: "🔥", min: [18, 22], max: [36, 41], text: "Sweating like a shearer in a tin shed — stay in the shade." },
-          { icon: "🌧️", min: [13, 17], max: [22, 26], text: "Good steady soaking rain — put the billy on and watch the grass grow." },
-          { icon: "🌫️", min: [8, 12], max: [21, 25], text: "Crisp start — brass monkey weather till 9am, then a corker." },
-          { icon: "🥵", min: [17, 21], max: [32, 36], text: "Muggier than a wet cattle dog in the cab — flies are feral." },
-          { icon: "☁️", min: [13, 17], max: [24, 28], text: "All thunder and no trousers — clouds teasing the creek all arvo." },
-          { icon: "🌈", min: [14, 18], max: [25, 29], text: "Quick afternoon shower, then a bloody beaut sunset over the ridge." },
-          { icon: "🌬️", min: [10, 14], max: [23, 27], text: "Dry westerly all day — keep the matches in your pocket." },
-        ];
+        const pools = {
+          storm: [
+            "Big storm building off Kaputar — tie down the trampoline.",
+            "Thundery stuff sniffing around the valley — keep an eye on the radar.",
+            "Lightning on the horizon — unplug the fence energiser if it cracks.",
+          ],
+          rain: [
+            "Good chance of a drop — put the billy on and watch the grass grow.",
+            "Couple of showers drifting through the valley — settle the bull dust.",
+            "Wet enough to bog a duck if the heavy band lands on the creek.",
+          ],
+          drizzle: [
+            "Couple of spit-spots about — barely enough to wet the ute windscreen.",
+            "Teasing showers on the ridge — all thunder and no trousers.",
+            "Light drizzle knocking about — not enough to fill the trough.",
+          ],
+          hot: [
+            "Proper stinker — hot enough to fry eggs on the ute bonnet.",
+            "Sweating like a shearer in a tin shed — stay in the shade.",
+            "Absolute scorcher — cattle will be camped under the box trees by 10am.",
+          ],
+          warm: [
+            "Warm one in the paddock — get the fencing done before smoko.",
+            "Solid summer heat — keep the water troughs topped up.",
+            "Warm arvo ahead — good excuse for a cold one on the verandah.",
+          ],
+          windy: [
+            "Blowing a gale down the valley — kelpie's ears are pinned back.",
+            "Hold onto your Akubra — too gusty for the boom spray.",
+            "Blustery breeze across the flats — keep the matches in your pocket.",
+          ],
+          cool: [
+            "Crisp start — brass monkey weather till 9am, then a corker.",
+            "Chilly morning — throw an extra flannel on before checking the cows.",
+            "Fresh start to the day — absolute ripper once the sun hits.",
+          ],
+          fair: [
+            "Absolute ripper of a day for fencing — get into it early.",
+            "Bloody beaut day in the Horton Valley — not a drama in sight.",
+            "Clear skies and smooth sailing — textbook paddock weather.",
+          ],
+        };
 
-        const randInt = (lo, hi) => Math.floor(Math.random() * (hi - lo + 1)) + lo;
+        let cachedDaily = null;
+
+        function wmoIcon(code) {
+          if (code >= 95) return "⛈️";
+          if ((code >= 61 && code <= 67) || (code >= 80 && code <= 82)) return "🌧️";
+          if (code >= 51 && code <= 57) return "🌦️";
+          if (code === 45 || code === 48) return "🌫️";
+          if (code === 3) return "☁️";
+          if (code === 1 || code === 2) return "🌤️";
+          return "☀️";
+        }
+
+        function pickCategory(code, maxC, minC, rainProb, rainMm, windKmh) {
+          if (code >= 95) return "storm";
+          if ((code >= 61 && code <= 67) || (code >= 80 && code <= 82) || rainMm >= 3) return "rain";
+          if ((code >= 51 && code <= 57) || rainProb >= 35) return "drizzle";
+          if (maxC >= 35) return "hot";
+          if (windKmh >= 35) return "windy";
+          if (minC <= 10) return "cool";
+          if (maxC >= 30) return "warm";
+          return "fair";
+        }
 
         function renderBushForecast() {
           const grid = document.getElementById("bush-forecast-grid");
-          if (!grid) return;
-          const pool = [...yarns].sort(() => Math.random() - 0.5);
-          const now = new Date();
+          if (!grid || !cachedDaily) return;
+          const d = cachedDaily;
           grid.innerHTML = "";
-          for (let i = 0; i < 7; i++) {
-            const d = new Date(now);
-            d.setDate(now.getDate() + i);
+          for (let i = 0; i < Math.min(7, d.time.length); i++) {
+            const dt = new Date(d.time[i] + "T12:00:00");
             const dayLabel =
               i === 0
                 ? "Today"
-                : d.toLocaleDateString(undefined, { weekday: "short", day: "numeric" });
-            const item = pool[i % pool.length];
-            const lo = randInt(item.min[0], item.min[1]);
-            const hi = randInt(item.max[0], item.max[1]);
+                : dt.toLocaleDateString(undefined, { weekday: "short", day: "numeric" });
+            const code = d.weather_code[i] ?? 0;
+            const hi = Math.round(d.temperature_2m_max[i]);
+            const lo = Math.round(d.temperature_2m_min[i]);
+            const rainMm = Number(d.precipitation_sum[i] ?? 0);
+            const rainProb = Math.round(d.precipitation_probability_max[i] ?? 0);
+            const windKmh = Math.round(d.wind_speed_10m_max[i] ?? 0);
+
+            const cat = pickCategory(code, hi, lo, rainProb, rainMm, windKmh);
+            const list = pools[cat];
+            const yarn = list[Math.floor(Math.random() * list.length)];
+            const metaLine =
+              rainProb > 0 || rainMm > 0
+                ? `💧 ${rainProb}% · ${rainMm.toFixed(1)} mm`
+                : `💨 ${windKmh} km/h`;
+
             const card = document.createElement("div");
             card.className = "forecast-day";
             card.innerHTML =
-              `<div class="forecast-day-head"><span>${dayLabel}</span><span class="forecast-icon">${item.icon}</span></div>` +
+              `<div class="forecast-day-head"><span>${dayLabel}</span><span class="forecast-icon">${wmoIcon(code)}</span></div>` +
               `<div class="forecast-temps">${hi}° <span>/ ${lo}°</span></div>` +
-              `<div class="forecast-yarn">${item.text}</div>`;
+              `<div style="font-size:0.72rem;font-weight:600;color:var(--accent);">${metaLine}</div>` +
+              `<div class="forecast-yarn">${yarn}</div>`;
             grid.appendChild(card);
           }
         }
 
         document.getElementById("reroll-forecast-btn").addEventListener("click", renderBushForecast);
-        renderBushForecast();
+
+        fetch(
+          "https://api.open-meteo.com/v1/forecast?latitude=-30.18&longitude=150.37&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,wind_speed_10m_max&timezone=Australia%2FSydney",
+          { cache: "no-store" }
+        )
+          .then((r) => {
+            if (!r.ok) throw new Error("HTTP " + r.status);
+            return r.json();
+          })
+          .then((data) => {
+            cachedDaily = data.daily;
+            document.getElementById("forecast-source-pill").textContent = "Open-Meteo · Live";
+            renderBushForecast();
+          })
+          .catch(() => {
+            document.getElementById("forecast-source-pill").textContent = "Forecast unavailable";
+          });
       })();
     })();
   </script>
