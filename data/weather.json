@@ -4,23 +4,23 @@
     "location": "Upper Horton, NSW",
     "elevation_m": 384
   },
-  "generated_at": "2026-12-19T22:42:01.981983+11:00",
+  "generated_at": "2026-12-19T22:49:01.135561+11:00",
   "current": {
-    "temp_c": 25.28,
-    "temp_updated_at": "2026-12-19T22:41:50.023803+11:00",
+    "temp_c": 25.23,
+    "temp_updated_at": "2026-12-19T22:48:51.241330+11:00",
     "today_min_c": 22.82,
     "today_max_c": 28.12,
-    "pressure_sea_level_hpa": 1016.08,
-    "pressure_updated_at": "2026-12-19T22:41:50.023853+11:00",
+    "pressure_sea_level_hpa": 1016.14,
+    "pressure_updated_at": "2026-12-19T22:48:51.241374+11:00",
     "pressure_trend": {
-      "delta_3h_hpa": 2.04,
+      "delta_3h_hpa": 2.01,
       "direction": "rising",
       "label": "Rising",
       "alert": false
     },
     "humidity_rh": 51.8,
     "today_min_humidity_rh": 45.7,
-    "dew_point_c": 14.67,
+    "dew_point_c": 14.61,
     "delta_t_c": 6.76,
     "spray_window": {
       "status": "ideal",
@@ -76,7 +76,7 @@
     {
       "ts": "2026-12-18T22:00:00+11:00",
       "label": "22:00",
-      "hpa": 1015.5
+      "hpa": 1015.47
     },
     {
       "ts": "2026-12-18T23:00:00+11:00",
@@ -196,7 +196,7 @@
     {
       "ts": "2026-12-19T22:00:00+11:00",
       "label": "22:00",
-      "hpa": 1015.93
+      "hpa": 1015.96
     }
   ],
   "daily": [
@@ -237,16 +237,16 @@
       "temp_mean_c": 25.11,
       "temp_min_c": 22.82,
       "temp_max_c": 28.12,
-      "pressure_mean_hpa": 1013.7,
+      "pressure_mean_hpa": 1013.71,
       "pressure_min_hpa": 1010.77,
-      "pressure_max_hpa": 1016.13,
+      "pressure_max_hpa": 1016.16,
       "humidity_mean_rh": 53.7,
       "humidity_min_rh": 45.7,
       "dew_point_mean_c": 14.83,
       "delta_t_mean_c": 6.7,
       "gdd_base10": 15.47,
       "rainfall_mm": null,
-      "samples": 822
+      "samples": 827
     }
   ],
   "weekly": [
@@ -273,7 +273,7 @@
       "hot_days": 0,
       "gdd_base10": 48.6,
       "pressure_min_hpa": 1005.37,
-      "pressure_max_hpa": 1016.13,
+      "pressure_max_hpa": 1016.16,
       "humidity_min_rh": 35.5,
       "humidity_mean_rh": 47.8,
       "dew_point_mean_c": 14.0,
