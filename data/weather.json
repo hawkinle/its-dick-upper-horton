@@ -4,24 +4,24 @@
     "location": "Upper Horton, NSW",
     "elevation_m": 384
   },
-  "generated_at": "2026-12-19T12:14:02.045235+11:00",
+  "generated_at": "2026-12-19T12:21:01.123282+11:00",
   "current": {
-    "temp_c": 24.64,
-    "temp_updated_at": "2026-12-19T12:14:00.262375+11:00",
+    "temp_c": 24.74,
+    "temp_updated_at": "2026-12-19T12:20:01.312176+11:00",
     "today_min_c": 22.82,
-    "today_max_c": 24.62,
-    "pressure_sea_level_hpa": 1014.46,
-    "pressure_updated_at": "2026-12-19T12:14:00.262422+11:00",
+    "today_max_c": 24.74,
+    "pressure_sea_level_hpa": 1014.43,
+    "pressure_updated_at": "2026-12-19T12:20:01.312220+11:00",
     "pressure_trend": {
-      "delta_3h_hpa": -0.34,
+      "delta_3h_hpa": -0.44,
       "direction": "steady",
       "label": "Steady",
       "alert": false
     },
-    "humidity_rh": 55.4,
+    "humidity_rh": 55.2,
     "today_min_humidity_rh": 54.6,
-    "dew_point_c": 15.12,
-    "delta_t_c": 6.13,
+    "dew_point_c": 15.16,
+    "delta_t_c": 6.17,
     "spray_window": {
       "status": "ideal",
       "label": "Ideal spray window (2\u20138 \u00b0C)"
@@ -196,7 +196,7 @@
     {
       "ts": "2026-12-19T12:00:00+11:00",
       "label": "12:00",
-      "hpa": 1014.45
+      "hpa": 1014.44
     }
   ],
   "daily": [
@@ -234,19 +234,19 @@
     },
     {
       "date": "2026-12-19",
-      "temp_mean_c": 23.36,
+      "temp_mean_c": 23.38,
       "temp_min_c": 22.82,
-      "temp_max_c": 24.62,
+      "temp_max_c": 24.74,
       "pressure_mean_hpa": 1014.1,
       "pressure_min_hpa": 1012.5,
       "pressure_max_hpa": 1015.78,
       "humidity_mean_rh": 56.7,
       "humidity_min_rh": 54.6,
-      "dew_point_mean_c": 14.23,
+      "dew_point_mean_c": 14.24,
       "delta_t_mean_c": 5.8,
-      "gdd_base10": 13.72,
+      "gdd_base10": 13.78,
       "rainfall_mm": null,
-      "samples": 371
+      "samples": 378
     }
   ],
   "weekly": [
@@ -271,7 +271,7 @@
       "rainfall_pct_of_avg": null,
       "frost_days": 0,
       "hot_days": 0,
-      "gdd_base10": 46.8,
+      "gdd_base10": 46.9,
       "pressure_min_hpa": 1005.37,
       "pressure_max_hpa": 1015.8,
       "humidity_min_rh": 35.5,
