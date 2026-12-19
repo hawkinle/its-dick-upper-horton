@@ -4,24 +4,24 @@
     "location": "Upper Horton, NSW",
     "elevation_m": 384
   },
-  "generated_at": "2026-12-19T16:35:01.115980+11:00",
+  "generated_at": "2026-12-19T16:42:01.163942+11:00",
   "current": {
-    "temp_c": 28.06,
-    "temp_updated_at": "2026-12-19T16:33:45.662701+11:00",
+    "temp_c": 28.02,
+    "temp_updated_at": "2026-12-19T16:40:46.912652+11:00",
     "today_min_c": 22.82,
     "today_max_c": 28.12,
-    "pressure_sea_level_hpa": 1010.95,
-    "pressure_updated_at": "2026-12-19T16:34:45.837210+11:00",
+    "pressure_sea_level_hpa": 1011.11,
+    "pressure_updated_at": "2026-12-19T16:41:47.086810+11:00",
     "pressure_trend": {
-      "delta_3h_hpa": -2.13,
+      "delta_3h_hpa": -1.8,
       "direction": "falling",
       "label": "Falling",
       "alert": false
     },
     "humidity_rh": 45.7,
     "today_min_humidity_rh": 45.7,
-    "dew_point_c": 15.26,
-    "delta_t_c": 8.17,
+    "dew_point_c": 15.23,
+    "delta_t_c": 8.15,
     "spray_window": {
       "status": "marginal",
       "label": "Marginal \u2014 caution (8\u201310 \u00b0C)"
@@ -76,7 +76,7 @@
     {
       "ts": "2026-12-18T16:00:00+11:00",
       "label": "16:00",
-      "hpa": 1010.42
+      "hpa": 1010.47
     },
     {
       "ts": "2026-12-18T17:00:00+11:00",
@@ -196,7 +196,7 @@
     {
       "ts": "2026-12-19T16:00:00+11:00",
       "label": "16:00",
-      "hpa": 1010.9
+      "hpa": 1010.93
     }
   ],
   "daily": [
@@ -234,19 +234,19 @@
     },
     {
       "date": "2026-12-19",
-      "temp_mean_c": 24.57,
+      "temp_mean_c": 24.58,
       "temp_min_c": 22.82,
       "temp_max_c": 28.12,
-      "pressure_mean_hpa": 1013.64,
+      "pressure_mean_hpa": 1013.62,
       "pressure_min_hpa": 1010.77,
       "pressure_max_hpa": 1015.78,
       "humidity_mean_rh": 54.9,
       "humidity_min_rh": 45.7,
       "dew_point_mean_c": 14.57,
-      "delta_t_mean_c": 6.45,
+      "delta_t_mean_c": 6.46,
       "gdd_base10": 15.47,
       "rainfall_mm": null,
-      "samples": 601
+      "samples": 604
     }
   ],
   "weekly": [
