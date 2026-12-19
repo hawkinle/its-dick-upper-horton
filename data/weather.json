@@ -4,16 +4,16 @@
     "location": "Upper Horton, NSW",
     "elevation_m": 384
   },
-  "generated_at": "2026-12-20T07:21:01.543941+11:00",
+  "generated_at": "2026-12-20T07:28:01.522813+11:00",
   "current": {
     "temp_c": 22.68,
-    "temp_updated_at": "2026-12-20T07:20:20.596428+11:00",
+    "temp_updated_at": "2026-12-20T07:27:21.818841+11:00",
     "today_min_c": 22.67,
     "today_max_c": 24.75,
-    "pressure_sea_level_hpa": 1016.86,
-    "pressure_updated_at": "2026-12-20T07:19:20.421098+11:00",
+    "pressure_sea_level_hpa": 1016.95,
+    "pressure_updated_at": "2026-12-20T07:27:21.818887+11:00",
     "pressure_trend": {
-      "delta_3h_hpa": 1.39,
+      "delta_3h_hpa": 1.46,
       "direction": "rising",
       "label": "Rising",
       "alert": false
@@ -76,7 +76,7 @@
     {
       "ts": "2026-12-19T07:00:00+11:00",
       "label": "07:00",
-      "hpa": 1014.32
+      "hpa": 1014.34
     },
     {
       "ts": "2026-12-19T08:00:00+11:00",
@@ -196,7 +196,7 @@
     {
       "ts": "2026-12-20T07:00:00+11:00",
       "label": "07:00",
-      "hpa": 1016.74
+      "hpa": 1016.78
     }
   ],
   "daily": [
@@ -250,19 +250,19 @@
     },
     {
       "date": "2026-12-20",
-      "temp_mean_c": 23.66,
+      "temp_mean_c": 23.64,
       "temp_min_c": 22.67,
       "temp_max_c": 24.75,
-      "pressure_mean_hpa": 1015.75,
+      "pressure_mean_hpa": 1015.76,
       "pressure_min_hpa": 1015.19,
-      "pressure_max_hpa": 1016.86,
+      "pressure_max_hpa": 1016.95,
       "humidity_mean_rh": 51.1,
       "humidity_min_rh": 50.6,
-      "dew_point_mean_c": 12.96,
+      "dew_point_mean_c": 12.94,
       "delta_t_mean_c": 6.64,
       "gdd_base10": 13.71,
       "rainfall_mm": null,
-      "samples": 218
+      "samples": 222
     }
   ],
   "weekly": [
@@ -289,7 +289,7 @@
       "hot_days": 0,
       "gdd_base10": 62.3,
       "pressure_min_hpa": 1005.37,
-      "pressure_max_hpa": 1016.86,
+      "pressure_max_hpa": 1016.95,
       "humidity_min_rh": 35.5,
       "humidity_mean_rh": 48.6,
       "dew_point_mean_c": 13.7,
