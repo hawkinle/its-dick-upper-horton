@@ -4,24 +4,24 @@
     "location": "Upper Horton, NSW",
     "elevation_m": 384
   },
-  "generated_at": "2026-12-20T05:07:01.583883+11:00",
+  "generated_at": "2026-12-20T05:14:01.675513+11:00",
   "current": {
-    "temp_c": 23.19,
-    "temp_updated_at": "2026-12-20T05:06:57.305766+11:00",
-    "today_min_c": 23.19,
+    "temp_c": 23.15,
+    "temp_updated_at": "2026-12-20T05:13:58.523163+11:00",
+    "today_min_c": 23.16,
     "today_max_c": 24.75,
-    "pressure_sea_level_hpa": 1015.73,
-    "pressure_updated_at": "2026-12-20T05:06:57.305815+11:00",
+    "pressure_sea_level_hpa": 1015.77,
+    "pressure_updated_at": "2026-12-20T05:13:58.523208+11:00",
     "pressure_trend": {
-      "delta_3h_hpa": 0.4,
+      "delta_3h_hpa": 0.44,
       "direction": "steady",
       "label": "Steady",
       "alert": false
     },
     "humidity_rh": 51.0,
     "today_min_humidity_rh": 51.0,
-    "dew_point_c": 12.51,
-    "delta_t_c": 6.59,
+    "dew_point_c": 12.45,
+    "delta_t_c": 6.6,
     "spray_window": {
       "status": "ideal",
       "label": "Ideal spray window (2\u20138 \u00b0C)"
@@ -76,7 +76,7 @@
     {
       "ts": "2026-12-19T05:00:00+11:00",
       "label": "05:00",
-      "hpa": 1012.97
+      "hpa": 1013.02
     },
     {
       "ts": "2026-12-19T06:00:00+11:00",
@@ -196,7 +196,7 @@
     {
       "ts": "2026-12-20T05:00:00+11:00",
       "label": "05:00",
-      "hpa": 1015.72
+      "hpa": 1015.74
     }
   ],
   "daily": [
@@ -250,19 +250,19 @@
     },
     {
       "date": "2026-12-20",
-      "temp_mean_c": 23.99,
-      "temp_min_c": 23.19,
+      "temp_mean_c": 23.96,
+      "temp_min_c": 23.16,
       "temp_max_c": 24.75,
       "pressure_mean_hpa": 1015.58,
       "pressure_min_hpa": 1015.19,
       "pressure_max_hpa": 1016.33,
       "humidity_mean_rh": 51.3,
       "humidity_min_rh": 51.0,
-      "dew_point_mean_c": 13.28,
-      "delta_t_mean_c": 6.66,
-      "gdd_base10": 13.97,
+      "dew_point_mean_c": 13.27,
+      "delta_t_mean_c": 6.65,
+      "gdd_base10": 13.95,
       "rainfall_mm": null,
-      "samples": 153
+      "samples": 158
     }
   ],
   "weekly": [
