@@ -4,24 +4,24 @@
     "location": "Upper Horton, NSW",
     "elevation_m": 384
   },
-  "generated_at": "2026-12-20T11:21:01.714983+11:00",
+  "generated_at": "2026-12-20T11:28:01.732255+11:00",
   "current": {
-    "temp_c": 23.69,
-    "temp_updated_at": "2026-12-20T11:20:02.475783+11:00",
+    "temp_c": 23.78,
+    "temp_updated_at": "2026-12-20T11:27:03.700261+11:00",
     "today_min_c": 22.66,
     "today_max_c": 24.75,
-    "pressure_sea_level_hpa": 1016.93,
-    "pressure_updated_at": "2026-12-20T11:20:02.475807+11:00",
+    "pressure_sea_level_hpa": 1016.89,
+    "pressure_updated_at": "2026-12-20T11:26:03.524710+11:00",
     "pressure_trend": {
-      "delta_3h_hpa": -0.58,
+      "delta_3h_hpa": -0.7,
       "direction": "steady",
       "label": "Steady",
       "alert": false
     },
-    "humidity_rh": 49.8,
-    "today_min_humidity_rh": 49.8,
-    "dew_point_c": 12.6,
-    "delta_t_c": 6.84,
+    "humidity_rh": 49.7,
+    "today_min_humidity_rh": 49.7,
+    "dew_point_c": 12.64,
+    "delta_t_c": 6.88,
     "spray_window": {
       "status": "ideal",
       "label": "Ideal spray window (2\u20138 \u00b0C)"
@@ -76,7 +76,7 @@
     {
       "ts": "2026-12-19T11:00:00+11:00",
       "label": "11:00",
-      "hpa": 1014.59
+      "hpa": 1014.57
     },
     {
       "ts": "2026-12-19T12:00:00+11:00",
@@ -196,7 +196,7 @@
     {
       "ts": "2026-12-20T11:00:00+11:00",
       "label": "11:00",
-      "hpa": 1017.08
+      "hpa": 1017.04
     }
   ],
   "daily": [
@@ -250,19 +250,19 @@
     },
     {
       "date": "2026-12-20",
-      "temp_mean_c": 23.45,
+      "temp_mean_c": 23.46,
       "temp_min_c": 22.66,
       "temp_max_c": 24.75,
       "pressure_mean_hpa": 1016.34,
       "pressure_min_hpa": 1015.19,
       "pressure_max_hpa": 1017.82,
-      "humidity_mean_rh": 50.9,
-      "humidity_min_rh": 49.8,
+      "humidity_mean_rh": 50.8,
+      "humidity_min_rh": 49.7,
       "dew_point_mean_c": 12.69,
-      "delta_t_mean_c": 6.66,
+      "delta_t_mean_c": 6.67,
       "gdd_base10": 13.7,
       "rainfall_mm": null,
-      "samples": 335
+      "samples": 342
     }
   ],
   "weekly": [
