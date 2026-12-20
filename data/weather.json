@@ -4,24 +4,24 @@
     "location": "Upper Horton, NSW",
     "elevation_m": 384
   },
-  "generated_at": "2026-12-20T21:42:01.626260+11:00",
+  "generated_at": "2026-12-20T21:49:01.805624+11:00",
   "current": {
-    "temp_c": 22.76,
-    "temp_updated_at": "2026-12-20T21:40:50.967851+11:00",
+    "temp_c": 22.86,
+    "temp_updated_at": "2026-12-20T21:48:52.398174+11:00",
     "today_min_c": 22.66,
     "today_max_c": 25.95,
-    "pressure_sea_level_hpa": 1015.44,
-    "pressure_updated_at": "2026-12-20T21:41:51.171761+11:00",
+    "pressure_sea_level_hpa": 1015.53,
+    "pressure_updated_at": "2026-12-20T21:48:52.398216+11:00",
     "pressure_trend": {
-      "delta_3h_hpa": 1.01,
+      "delta_3h_hpa": 1.04,
       "direction": "rising",
       "label": "Rising",
       "alert": false
     },
-    "humidity_rh": 58.2,
+    "humidity_rh": 58.6,
     "today_min_humidity_rh": 39.2,
-    "dew_point_c": 14.13,
-    "delta_t_c": 5.52,
+    "dew_point_c": 14.34,
+    "delta_t_c": 5.47,
     "spray_window": {
       "status": "ideal",
       "label": "Ideal spray window (2\u20138 \u00b0C)"
@@ -76,7 +76,7 @@
     {
       "ts": "2026-12-19T21:00:00+11:00",
       "label": "21:00",
-      "hpa": 1015.53
+      "hpa": 1015.57
     },
     {
       "ts": "2026-12-19T22:00:00+11:00",
@@ -196,7 +196,7 @@
     {
       "ts": "2026-12-20T21:00:00+11:00",
       "label": "21:00",
-      "hpa": 1015.34
+      "hpa": 1015.36
     }
   ],
   "daily": [
@@ -250,7 +250,7 @@
     },
     {
       "date": "2026-12-20",
-      "temp_mean_c": 23.92,
+      "temp_mean_c": 23.91,
       "temp_min_c": 22.66,
       "temp_max_c": 25.95,
       "pressure_mean_hpa": 1015.71,
@@ -258,11 +258,11 @@
       "pressure_max_hpa": 1017.82,
       "humidity_mean_rh": 50.0,
       "humidity_min_rh": 39.2,
-      "dew_point_mean_c": 12.79,
-      "delta_t_mean_c": 6.96,
+      "dew_point_mean_c": 12.8,
+      "delta_t_mean_c": 6.95,
       "gdd_base10": 14.3,
       "rainfall_mm": null,
-      "samples": 838
+      "samples": 844
     }
   ],
   "weekly": [
