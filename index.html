@@ -832,6 +832,59 @@
       color: var(--ink-secondary);
     }
 
+    .radar-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .radar-scrubber-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      min-width: 190px;
+    }
+
+    .radar-scrubber {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .radar-legend {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      color: var(--ink-secondary);
+    }
+
+    .radar-legend-bar {
+      width: 84px;
+      height: 8px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #5ec8f2 0%, #2682d9 35%, #2ea84e 60%, #f2b705 80%, #d93025 100%);
+    }
+
+    .radar-ext-link {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+    }
+
+    .radar-ext-link:hover {
+      border-color: var(--accent);
+    }
+
     #card-current-temp {
       transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.8s ease, background 0.8s ease;
     }
@@ -1170,14 +1223,26 @@
         <div class="chart-head">
           <div>
             <h2 class="chart-title">Horton Valley Rain Radar</h2>
-            <p class="chart-sub">Live BOM radar mosaic centred on Upper Horton (-30.18°, 150.37°)</p>
+            <p class="chart-sub">Live 512px BOM radar mosaic over Upper Horton (-30.18°, 150.37°)</p>
           </div>
           <div class="radar-controls">
             <span class="radar-time-pill" id="radar-time">Loading radar...</span>
+            <button type="button" class="toggle-btn" id="radar-layer-btn">Topo</button>
             <button type="button" class="toggle-btn active" id="radar-play-btn">Play</button>
+            <a class="radar-ext-link" href="https://www.windy.com/-30.180/150.370?radar,-30.180,150.370,8" target="_blank" rel="noopener">Open in Windy ↗</a>
           </div>
         </div>
         <div id="horton-radar-map" class="radar-map" aria-label="Rain radar map centred on Upper Horton"></div>
+        <div class="radar-bar">
+          <div class="radar-scrubber-wrap">
+            <input type="range" class="radar-scrubber" id="radar-scrubber" min="0" max="0" value="0" aria-label="Radar timeline scrubber" />
+          </div>
+          <div class="radar-legend" aria-label="Rain intensity scale">
+            <span>Light</span>
+            <span class="radar-legend-bar"></span>
+            <span>Heavy / Hail</span>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1733,9 +1798,9 @@
           });
       }
 
-      document.querySelectorAll(".toggle-btn").forEach((btn) => {
+      document.querySelectorAll(".charts .toggle-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
-          document.querySelectorAll(".toggle-btn").forEach((b) =>
+          document.querySelectorAll(".charts .toggle-btn").forEach((b) =>
             b.classList.remove("active")
           );
           btn.classList.add("active");
@@ -1746,10 +1811,12 @@
       document.getElementById("refresh-btn").addEventListener("click", loadWeather);
       loadWeather();
 
-      // Horton Valley Rain Radar (Leaflet + RainViewer)
+      // Horton Valley Rain Radar (Leaflet + Esri Satellite/Topo + 512px RainViewer)
       (function initRadar() {
         const timeEl = document.getElementById("radar-time");
         const playBtn = document.getElementById("radar-play-btn");
+        const layerBtn = document.getElementById("radar-layer-btn");
+        const scrubber = document.getElementById("radar-scrubber");
         if (typeof L === "undefined") {
           timeEl.textContent = "Map library unavailable";
           return;
@@ -1762,10 +1829,35 @@
           scrollWheelZoom: false,
         });
 
-        L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}", {
-          maxZoom: 14,
-          attribution: "Tiles &copy; Esri",
-        }).addTo(map);
+        const satLayer = L.layerGroup([
+          L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
+            maxZoom: 14,
+            attribution: "Imagery &copy; Esri",
+          }),
+          L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}", {
+            maxZoom: 14,
+            opacity: 0.9,
+          }),
+        ]).addTo(map);
+
+        const topoLayer = L.tileLayer(
+          "https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}",
+          { maxZoom: 14, attribution: "Topo &copy; Esri" }
+        );
+
+        let usingSat = true;
+        layerBtn.addEventListener("click", () => {
+          if (usingSat) {
+            map.removeLayer(satLayer);
+            topoLayer.addTo(map);
+            layerBtn.textContent = "Satellite";
+          } else {
+            map.removeLayer(topoLayer);
+            satLayer.addTo(map);
+            layerBtn.textContent = "Topo";
+          }
+          usingSat = !usingSat;
+        });
 
         L.circleMarker(UPPER_HORTON, {
           radius: 6,
@@ -1792,9 +1884,10 @@
         function showFrame(nextIdx) {
           if (!frames.length) return;
           layers.forEach((l, i) => {
-            l.setOpacity(i === nextIdx ? 0.68 : 0);
+            l.setOpacity(i === nextIdx ? 0.72 : 0);
           });
           idx = nextIdx;
+          scrubber.value = String(idx);
           timeEl.textContent = fmtRadarTime(frames[idx].time);
         }
 
@@ -1820,6 +1913,11 @@
           else startLoop();
         });
 
+        scrubber.addEventListener("input", () => {
+          stopLoop();
+          showFrame(Number(scrubber.value));
+        });
+
         fetch("https://api.rainviewer.com/public/weather-maps.json", { cache: "no-store" })
           .then((r) => {
             if (!r.ok) throw new Error("HTTP " + r.status);
@@ -1833,8 +1931,9 @@
               timeEl.textContent = "No radar frames";
               return;
             }
+            scrubber.max = String(frames.length - 1);
             layers = frames.map((f) =>
-              L.tileLayer(`${host}${f.path}/256/{z}/{x}/{y}/2/1_1.png`, {
+              L.tileLayer(`${host}${f.path}/512/{z}/{x}/{y}/2/1_1.png`, {
                 tileSize: 256,
                 maxNativeZoom: 7,
                 maxZoom: 12,
