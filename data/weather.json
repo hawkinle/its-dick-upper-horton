@@ -4,24 +4,24 @@
     "location": "Upper Horton, NSW",
     "elevation_m": 384
   },
-  "generated_at": "2026-12-22T21:21:01.692716+11:00",
+  "generated_at": "2026-12-22T21:28:01.978692+11:00",
   "current": {
-    "temp_c": 27.95,
-    "temp_updated_at": "2026-12-22T21:20:34.586264+11:00",
+    "temp_c": 27.96,
+    "temp_updated_at": "2026-12-22T21:24:35.285458+11:00",
     "today_min_c": 23.08,
     "today_max_c": 29.09,
-    "pressure_sea_level_hpa": 1008.65,
-    "pressure_updated_at": "2026-12-22T21:20:34.586104+11:00",
+    "pressure_sea_level_hpa": 1008.73,
+    "pressure_updated_at": "2026-12-22T21:26:35.636595+11:00",
     "pressure_trend": {
-      "delta_3h_hpa": 2.74,
+      "delta_3h_hpa": 2.76,
       "direction": "rising",
       "label": "Rising",
       "alert": false
     },
-    "humidity_rh": 43.7,
+    "humidity_rh": 45.7,
     "today_min_humidity_rh": 28.2,
-    "dew_point_c": 14.45,
-    "delta_t_c": 8.51,
+    "dew_point_c": 15.17,
+    "delta_t_c": 8.15,
     "spray_window": {
       "status": "marginal",
       "label": "Marginal \u2014 caution (8\u201310 \u00b0C)"
@@ -76,7 +76,7 @@
     {
       "ts": "2026-12-21T21:00:00+11:00",
       "label": "21:00",
-      "hpa": 1010.3
+      "hpa": 1010.35
     },
     {
       "ts": "2026-12-21T22:00:00+11:00",
@@ -196,7 +196,7 @@
     {
       "ts": "2026-12-22T21:00:00+11:00",
       "label": "21:00",
-      "hpa": 1008.3
+      "hpa": 1008.38
     }
   ],
   "daily": [
@@ -282,19 +282,19 @@
     },
     {
       "date": "2026-12-22",
-      "temp_mean_c": 26.31,
+      "temp_mean_c": 26.32,
       "temp_min_c": 23.08,
       "temp_max_c": 29.09,
-      "pressure_mean_hpa": 1010.36,
+      "pressure_mean_hpa": 1010.35,
       "pressure_min_hpa": 1005.84,
       "pressure_max_hpa": 1013.82,
       "humidity_mean_rh": 42.9,
       "humidity_min_rh": 28.2,
-      "dew_point_mean_c": 12.15,
+      "dew_point_mean_c": 12.17,
       "delta_t_mean_c": 8.58,
       "gdd_base10": 16.09,
       "rainfall_mm": null,
-      "samples": 879
+      "samples": 880
     }
   ],
   "weekly": [
