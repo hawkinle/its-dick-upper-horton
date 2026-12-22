@@ -4,24 +4,24 @@
     "location": "Upper Horton, NSW",
     "elevation_m": 384
   },
-  "generated_at": "2026-12-22T11:56:01.859606+11:00",
+  "generated_at": "2026-12-22T12:00:01.964904+11:00",
   "current": {
     "temp_c": 27.73,
     "temp_updated_at": "2026-12-22T11:55:55.377075+11:00",
     "today_min_c": 23.08,
     "today_max_c": 27.81,
-    "pressure_sea_level_hpa": 1011.33,
-    "pressure_updated_at": "2026-12-22T11:55:55.377120+11:00",
+    "pressure_sea_level_hpa": 1011.23,
+    "pressure_updated_at": "2026-12-22T11:59:56.073248+11:00",
     "pressure_trend": {
-      "delta_3h_hpa": -2.31,
+      "delta_3h_hpa": -2.4,
       "direction": "falling",
       "label": "Falling",
       "alert": false
     },
-    "humidity_rh": 44.4,
-    "today_min_humidity_rh": 44.4,
-    "dew_point_c": 14.5,
-    "delta_t_c": 8.35,
+    "humidity_rh": 43.4,
+    "today_min_humidity_rh": 43.4,
+    "dew_point_c": 14.16,
+    "delta_t_c": 8.52,
     "spray_window": {
       "status": "marginal",
       "label": "Marginal \u2014 caution (8\u201310 \u00b0C)"
@@ -73,11 +73,6 @@
     "wet_days": 0
   },
   "pressure_24h": [
-    {
-      "ts": "2026-12-21T11:00:00+11:00",
-      "label": "11:00",
-      "hpa": 1014.4
-    },
     {
       "ts": "2026-12-21T12:00:00+11:00",
       "label": "12:00",
@@ -196,7 +191,7 @@
     {
       "ts": "2026-12-22T11:00:00+11:00",
       "label": "11:00",
-      "hpa": 1011.71
+      "hpa": 1011.68
     }
   ],
   "daily": [
@@ -285,13 +280,13 @@
       "temp_mean_c": 24.91,
       "temp_min_c": 23.08,
       "temp_max_c": 27.81,
-      "pressure_mean_hpa": 1012.54,
-      "pressure_min_hpa": 1011.32,
+      "pressure_mean_hpa": 1012.53,
+      "pressure_min_hpa": 1011.23,
       "pressure_max_hpa": 1013.82,
-      "humidity_mean_rh": 50.7,
-      "humidity_min_rh": 44.4,
+      "humidity_mean_rh": 50.6,
+      "humidity_min_rh": 43.4,
       "dew_point_mean_c": 13.85,
-      "delta_t_mean_c": 6.89,
+      "delta_t_mean_c": 6.9,
       "gdd_base10": 15.45,
       "rainfall_mm": null,
       "samples": 488
