@@ -4,24 +4,24 @@
     "location": "Upper Horton, NSW",
     "elevation_m": 384
   },
-  "generated_at": "2026-12-22T18:00:01.725183+11:00",
+  "generated_at": "2026-12-22T18:07:01.114406+11:00",
   "current": {
-    "temp_c": 28.95,
-    "temp_updated_at": "2026-12-22T17:58:59.328609+11:00",
+    "temp_c": 28.92,
+    "temp_updated_at": "2026-12-22T18:07:00.712523+11:00",
     "today_min_c": 23.08,
     "today_max_c": 29.09,
-    "pressure_sea_level_hpa": 1005.89,
-    "pressure_updated_at": "2026-12-22T17:58:59.328449+11:00",
+    "pressure_sea_level_hpa": 1005.9,
+    "pressure_updated_at": "2026-12-22T18:07:00.712360+11:00",
     "pressure_trend": {
-      "delta_3h_hpa": -1.96,
+      "delta_3h_hpa": -1.94,
       "direction": "falling",
       "label": "Falling",
       "alert": false
     },
-    "humidity_rh": 28.6,
+    "humidity_rh": 28.9,
     "today_min_humidity_rh": 28.2,
-    "dew_point_c": 8.9,
-    "delta_t_c": 11.69,
+    "dew_point_c": 9.05,
+    "delta_t_c": 11.61,
     "spray_window": {
       "status": "too_dry",
       "label": "High evaporation (>10 \u00b0C)"
@@ -192,6 +192,11 @@
       "ts": "2026-12-22T17:00:00+11:00",
       "label": "17:00",
       "hpa": 1005.98
+    },
+    {
+      "ts": "2026-12-22T18:00:00+11:00",
+      "label": "18:00",
+      "hpa": 1005.87
     }
   ],
   "daily": [
@@ -277,19 +282,19 @@
     },
     {
       "date": "2026-12-22",
-      "temp_mean_c": 25.95,
+      "temp_mean_c": 25.96,
       "temp_min_c": 23.08,
       "temp_max_c": 29.09,
-      "pressure_mean_hpa": 1011.03,
-      "pressure_min_hpa": 1005.87,
+      "pressure_mean_hpa": 1011.0,
+      "pressure_min_hpa": 1005.84,
       "pressure_max_hpa": 1013.82,
-      "humidity_mean_rh": 44.6,
+      "humidity_mean_rh": 44.5,
       "humidity_min_rh": 28.2,
-      "dew_point_mean_c": 12.48,
-      "delta_t_mean_c": 8.26,
+      "dew_point_mean_c": 12.46,
+      "delta_t_mean_c": 8.28,
       "gdd_base10": 16.09,
       "rainfall_mm": null,
-      "samples": 731
+      "samples": 734
     }
   ],
   "weekly": [
