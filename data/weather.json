@@ -4,24 +4,24 @@
     "location": "Upper Horton, NSW",
     "elevation_m": 384
   },
-  "generated_at": "2026-12-22T21:35:01.207166+11:00",
+  "generated_at": "2026-12-22T21:42:01.574516+11:00",
   "current": {
-    "temp_c": 27.97,
-    "temp_updated_at": "2026-12-22T21:33:36.862963+11:00",
+    "temp_c": 27.98,
+    "temp_updated_at": "2026-12-22T21:40:38.086212+11:00",
     "today_min_c": 23.08,
     "today_max_c": 29.09,
-    "pressure_sea_level_hpa": 1008.92,
-    "pressure_updated_at": "2026-12-22T21:34:37.037569+11:00",
+    "pressure_sea_level_hpa": 1009.11,
+    "pressure_updated_at": "2026-12-22T21:41:38.260461+11:00",
     "pressure_trend": {
-      "delta_3h_hpa": 2.99,
-      "direction": "rising",
-      "label": "Rising",
+      "delta_3h_hpa": 3.18,
+      "direction": "rising_fast",
+      "label": "Rising fast",
       "alert": false
     },
-    "humidity_rh": 47.0,
+    "humidity_rh": 47.3,
     "today_min_humidity_rh": 28.2,
-    "dew_point_c": 15.62,
-    "delta_t_c": 7.93,
+    "dew_point_c": 15.73,
+    "delta_t_c": 7.87,
     "spray_window": {
       "status": "ideal",
       "label": "Ideal spray window (2\u20138 \u00b0C)"
@@ -76,7 +76,7 @@
     {
       "ts": "2026-12-21T21:00:00+11:00",
       "label": "21:00",
-      "hpa": 1010.39
+      "hpa": 1010.44
     },
     {
       "ts": "2026-12-21T22:00:00+11:00",
@@ -196,7 +196,7 @@
     {
       "ts": "2026-12-22T21:00:00+11:00",
       "label": "21:00",
-      "hpa": 1008.47
+      "hpa": 1008.57
     }
   ],
   "daily": [
@@ -282,19 +282,19 @@
     },
     {
       "date": "2026-12-22",
-      "temp_mean_c": 26.32,
+      "temp_mean_c": 26.33,
       "temp_min_c": 23.08,
       "temp_max_c": 29.09,
-      "pressure_mean_hpa": 1010.34,
+      "pressure_mean_hpa": 1010.33,
       "pressure_min_hpa": 1005.84,
       "pressure_max_hpa": 1013.82,
       "humidity_mean_rh": 43.0,
       "humidity_min_rh": 28.2,
-      "dew_point_mean_c": 12.19,
+      "dew_point_mean_c": 12.21,
       "delta_t_mean_c": 8.57,
       "gdd_base10": 16.09,
       "rainfall_mm": null,
-      "samples": 883
+      "samples": 886
     }
   ],
   "weekly": [
