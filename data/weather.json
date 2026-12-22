@@ -4,24 +4,24 @@
     "location": "Upper Horton, NSW",
     "elevation_m": 384
   },
-  "generated_at": "2026-12-23T00:28:01.238698+11:00",
+  "generated_at": "2026-12-23T00:35:01.650878+11:00",
   "current": {
-    "temp_c": 27.0,
-    "temp_updated_at": "2026-12-23T00:27:07.229606+11:00",
-    "today_min_c": 27.0,
+    "temp_c": 26.96,
+    "temp_updated_at": "2026-12-23T00:34:08.457608+11:00",
+    "today_min_c": 26.96,
     "today_max_c": 27.16,
-    "pressure_sea_level_hpa": 1009.69,
-    "pressure_updated_at": "2026-12-23T00:27:07.229445+11:00",
+    "pressure_sea_level_hpa": 1009.71,
+    "pressure_updated_at": "2026-12-23T00:34:08.457448+11:00",
     "pressure_trend": {
-      "delta_3h_hpa": 0.95,
+      "delta_3h_hpa": 0.79,
       "direction": "steady",
       "label": "Steady",
       "alert": false
     },
-    "humidity_rh": 51.2,
+    "humidity_rh": 51.5,
     "today_min_humidity_rh": 50.7,
-    "dew_point_c": 16.07,
-    "delta_t_c": 7.08,
+    "dew_point_c": 16.11,
+    "delta_t_c": 7.04,
     "spray_window": {
       "status": "ideal",
       "label": "Ideal spray window (2\u20138 \u00b0C)"
@@ -76,7 +76,7 @@
     {
       "ts": "2026-12-22T00:00:00+11:00",
       "label": "00:00",
-      "hpa": 1012.21
+      "hpa": 1012.2
     },
     {
       "ts": "2026-12-22T01:00:00+11:00",
@@ -196,7 +196,7 @@
     {
       "ts": "2026-12-23T00:00:00+11:00",
       "label": "00:00",
-      "hpa": 1009.72
+      "hpa": 1009.71
     }
   ],
   "daily": [
@@ -298,19 +298,19 @@
     },
     {
       "date": "2026-12-23",
-      "temp_mean_c": 27.08,
-      "temp_min_c": 27.0,
+      "temp_mean_c": 27.06,
+      "temp_min_c": 26.96,
       "temp_max_c": 27.16,
-      "pressure_mean_hpa": 1009.72,
-      "pressure_min_hpa": 1009.68,
+      "pressure_mean_hpa": 1009.71,
+      "pressure_min_hpa": 1009.66,
       "pressure_max_hpa": 1009.77,
       "humidity_mean_rh": 51.0,
       "humidity_min_rh": 50.7,
-      "dew_point_mean_c": 16.06,
-      "delta_t_mean_c": 7.14,
-      "gdd_base10": 17.08,
+      "dew_point_mean_c": 16.07,
+      "delta_t_mean_c": 7.13,
+      "gdd_base10": 17.06,
       "rainfall_mm": null,
-      "samples": 17
+      "samples": 22
     }
   ],
   "weekly": [
