@@ -4,24 +4,24 @@
     "location": "Upper Horton, NSW",
     "elevation_m": 384
   },
-  "generated_at": "2026-12-23T10:14:01.811463+11:00",
+  "generated_at": "2026-12-23T10:21:01.953833+11:00",
   "current": {
-    "temp_c": 26.91,
-    "temp_updated_at": "2026-12-23T10:13:49.925796+11:00",
+    "temp_c": 27.12,
+    "temp_updated_at": "2026-12-23T10:20:51.151324+11:00",
     "today_min_c": 24.74,
     "today_max_c": 27.16,
-    "pressure_sea_level_hpa": 1007.82,
-    "pressure_updated_at": "2026-12-23T10:11:49.575996+11:00",
+    "pressure_sea_level_hpa": 1007.64,
+    "pressure_updated_at": "2026-12-23T10:20:51.151155+11:00",
     "pressure_trend": {
-      "delta_3h_hpa": -1.28,
+      "delta_3h_hpa": -1.47,
       "direction": "falling",
       "label": "Falling",
       "alert": false
     },
-    "humidity_rh": 52.2,
+    "humidity_rh": 51.9,
     "today_min_humidity_rh": 50.7,
-    "dew_point_c": 16.3,
-    "delta_t_c": 6.91,
+    "dew_point_c": 16.39,
+    "delta_t_c": 6.99,
     "spray_window": {
       "status": "ideal",
       "label": "Ideal spray window (2\u20138 \u00b0C)"
@@ -29,20 +29,20 @@
   },
   "summary": {
     "rolling_7d": {
-      "temp_mean_c": 25.76,
+      "temp_mean_c": 25.77,
       "temp_min_c": 19.52,
       "temp_max_c": 31.76,
       "days": 7
     },
     "current_month": {
-      "temp_mean_c": 25.76,
+      "temp_mean_c": 25.77,
       "temp_min_c": 19.52,
       "temp_max_c": 31.76,
       "days": 7,
       "month": "2026-12"
     },
     "rolling_30d": {
-      "temp_mean_c": 25.76,
+      "temp_mean_c": 25.77,
       "temp_min_c": 19.52,
       "temp_max_c": 31.76,
       "days": 7
@@ -76,7 +76,7 @@
     {
       "ts": "2026-12-22T10:00:00+11:00",
       "label": "10:00",
-      "hpa": 1012.6
+      "hpa": 1012.57
     },
     {
       "ts": "2026-12-22T11:00:00+11:00",
@@ -196,7 +196,7 @@
     {
       "ts": "2026-12-23T10:00:00+11:00",
       "label": "10:00",
-      "hpa": 1007.97
+      "hpa": 1007.87
     }
   ],
   "daily": [
@@ -298,19 +298,19 @@
     },
     {
       "date": "2026-12-23",
-      "temp_mean_c": 25.79,
+      "temp_mean_c": 25.81,
       "temp_min_c": 24.74,
       "temp_max_c": 27.16,
-      "pressure_mean_hpa": 1008.76,
-      "pressure_min_hpa": 1007.82,
+      "pressure_mean_hpa": 1008.74,
+      "pressure_min_hpa": 1007.64,
       "pressure_max_hpa": 1009.78,
       "humidity_mean_rh": 54.9,
       "humidity_min_rh": 50.7,
-      "dew_point_mean_c": 15.92,
-      "delta_t_mean_c": 6.33,
+      "dew_point_mean_c": 15.93,
+      "delta_t_mean_c": 6.34,
       "gdd_base10": 15.95,
       "rainfall_mm": null,
-      "samples": 372
+      "samples": 379
     }
   ],
   "weekly": [
@@ -323,7 +323,7 @@
       "week_start": "2026-12-14"
     },
     {
-      "temp_mean_c": 26.0,
+      "temp_mean_c": 26.01,
       "temp_min_c": 19.52,
       "temp_max_c": 31.76,
       "days": 3,
@@ -333,7 +333,7 @@
   ],
   "monthly": [
     {
-      "temp_mean_c": 25.76,
+      "temp_mean_c": 25.77,
       "temp_min_c": 19.52,
       "temp_max_c": 31.76,
       "days": 7,
