@@ -4,24 +4,24 @@
     "location": "Upper Horton, NSW",
     "elevation_m": 384
   },
-  "generated_at": "2026-12-22T10:56:01.303906+11:00",
+  "generated_at": "2026-12-22T11:00:01.371581+11:00",
   "current": {
-    "temp_c": 26.85,
-    "temp_updated_at": "2026-12-22T10:55:44.852886+11:00",
+    "temp_c": 26.93,
+    "temp_updated_at": "2026-12-22T10:59:45.550961+11:00",
     "today_min_c": 23.08,
-    "today_max_c": 26.85,
-    "pressure_sea_level_hpa": 1012.28,
-    "pressure_updated_at": "2026-12-22T10:55:44.852928+11:00",
+    "today_max_c": 26.93,
+    "pressure_sea_level_hpa": 1012.2,
+    "pressure_updated_at": "2026-12-22T10:58:45.376440+11:00",
     "pressure_trend": {
-      "delta_3h_hpa": -1.28,
+      "delta_3h_hpa": -1.37,
       "direction": "falling",
       "label": "Falling",
       "alert": false
     },
-    "humidity_rh": 46.4,
+    "humidity_rh": 45.9,
     "today_min_humidity_rh": 45.2,
-    "dew_point_c": 14.4,
-    "delta_t_c": 7.85,
+    "dew_point_c": 14.3,
+    "delta_t_c": 7.95,
     "spray_window": {
       "status": "ideal",
       "label": "Ideal spray window (2\u20138 \u00b0C)"
@@ -191,7 +191,7 @@
     {
       "ts": "2026-12-22T10:00:00+11:00",
       "label": "10:00",
-      "hpa": 1012.7
+      "hpa": 1012.67
     }
   ],
   "daily": [
@@ -277,9 +277,9 @@
     },
     {
       "date": "2026-12-22",
-      "temp_mean_c": 24.64,
+      "temp_mean_c": 24.66,
       "temp_min_c": 23.08,
-      "temp_max_c": 26.85,
+      "temp_max_c": 26.93,
       "pressure_mean_hpa": 1012.61,
       "pressure_min_hpa": 1011.81,
       "pressure_max_hpa": 1013.82,
@@ -287,9 +287,9 @@
       "humidity_min_rh": 45.2,
       "dew_point_mean_c": 13.76,
       "delta_t_mean_c": 6.78,
-      "gdd_base10": 14.96,
+      "gdd_base10": 15.0,
       "rainfall_mm": null,
-      "samples": 441
+      "samples": 445
     }
   ],
   "weekly": [
@@ -302,7 +302,7 @@
       "week_start": "2026-12-14"
     },
     {
-      "temp_mean_c": 25.21,
+      "temp_mean_c": 25.22,
       "temp_min_c": 19.52,
       "temp_max_c": 31.76,
       "days": 2,
