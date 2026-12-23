@@ -4,24 +4,24 @@
     "location": "Upper Horton, NSW",
     "elevation_m": 384
   },
-  "generated_at": "2026-12-23T23:00:01.785890+11:00",
+  "generated_at": "2026-12-23T23:07:01.472796+11:00",
   "current": {
     "temp_c": 25.23,
-    "temp_updated_at": "2026-12-23T22:59:04.057125+11:00",
+    "temp_updated_at": "2026-12-23T23:01:04.405203+11:00",
     "today_min_c": 24.74,
     "today_max_c": 29.45,
-    "pressure_sea_level_hpa": 1002.7,
-    "pressure_updated_at": "2026-12-23T22:59:04.057325+11:00",
+    "pressure_sea_level_hpa": 1002.39,
+    "pressure_updated_at": "2026-12-23T23:06:05.279463+11:00",
     "pressure_trend": {
-      "delta_3h_hpa": 0.19,
+      "delta_3h_hpa": -0.41,
       "direction": "steady",
       "label": "Steady",
       "alert": false
     },
-    "humidity_rh": 53.5,
+    "humidity_rh": 53.3,
     "today_min_humidity_rh": 34.8,
-    "dew_point_c": 15.13,
-    "delta_t_c": 6.49,
+    "dew_point_c": 15.05,
+    "delta_t_c": 6.53,
     "spray_window": {
       "status": "ideal",
       "label": "Ideal spray window (2\u20138 \u00b0C)"
@@ -192,6 +192,11 @@
       "ts": "2026-12-23T22:00:00+11:00",
       "label": "22:00",
       "hpa": 1002.68
+    },
+    {
+      "ts": "2026-12-23T23:00:00+11:00",
+      "label": "23:00",
+      "hpa": 1002.44
     }
   ],
   "daily": [
@@ -293,10 +298,10 @@
     },
     {
       "date": "2026-12-23",
-      "temp_mean_c": 26.88,
+      "temp_mean_c": 26.87,
       "temp_min_c": 24.74,
       "temp_max_c": 29.45,
-      "pressure_mean_hpa": 1005.55,
+      "pressure_mean_hpa": 1005.53,
       "pressure_min_hpa": 1000.34,
       "pressure_max_hpa": 1009.78,
       "humidity_mean_rh": 49.4,
@@ -305,7 +310,7 @@
       "delta_t_mean_c": 7.51,
       "gdd_base10": 17.09,
       "rainfall_mm": null,
-      "samples": 923
+      "samples": 925
     }
   ],
   "weekly": [
@@ -318,7 +323,7 @@
       "week_start": "2026-12-14"
     },
     {
-      "temp_mean_c": 26.37,
+      "temp_mean_c": 26.36,
       "temp_min_c": 19.52,
       "temp_max_c": 31.76,
       "days": 3,
