@@ -4,23 +4,23 @@
     "location": "Upper Horton, NSW",
     "elevation_m": 384
   },
-  "generated_at": "2026-12-24T00:49:01.317126+11:00",
+  "generated_at": "2026-12-24T00:56:01.541552+11:00",
   "current": {
-    "temp_c": 25.1,
-    "temp_updated_at": "2026-12-24T00:48:23.085681+11:00",
-    "today_min_c": 25.1,
+    "temp_c": 25.09,
+    "temp_updated_at": "2026-12-24T00:52:23.788406+11:00",
+    "today_min_c": 25.09,
     "today_max_c": 25.17,
-    "pressure_sea_level_hpa": 1002.35,
-    "pressure_updated_at": "2026-12-24T00:48:23.085864+11:00",
+    "pressure_sea_level_hpa": 1002.33,
+    "pressure_updated_at": "2026-12-24T00:55:24.317909+11:00",
     "pressure_trend": {
-      "delta_3h_hpa": -0.31,
+      "delta_3h_hpa": 0.02,
       "direction": "steady",
       "label": "Steady",
       "alert": false
     },
     "humidity_rh": 54.4,
     "today_min_humidity_rh": 53.9,
-    "dew_point_c": 15.25,
+    "dew_point_c": 15.24,
     "delta_t_c": 6.34,
     "spray_window": {
       "status": "ideal",
@@ -76,7 +76,7 @@
     {
       "ts": "2026-12-23T00:00:00+11:00",
       "label": "00:00",
-      "hpa": 1009.72
+      "hpa": 1009.71
     },
     {
       "ts": "2026-12-23T01:00:00+11:00",
@@ -196,7 +196,7 @@
     {
       "ts": "2026-12-24T00:00:00+11:00",
       "label": "00:00",
-      "hpa": 1002.57
+      "hpa": 1002.54
     }
   ],
   "daily": [
@@ -314,19 +314,19 @@
     },
     {
       "date": "2026-12-24",
-      "temp_mean_c": 25.14,
-      "temp_min_c": 25.1,
+      "temp_mean_c": 25.13,
+      "temp_min_c": 25.09,
       "temp_max_c": 25.17,
-      "pressure_mean_hpa": 1002.57,
-      "pressure_min_hpa": 1002.35,
+      "pressure_mean_hpa": 1002.54,
+      "pressure_min_hpa": 1002.27,
       "pressure_max_hpa": 1002.77,
-      "humidity_mean_rh": 54.2,
+      "humidity_mean_rh": 54.3,
       "humidity_min_rh": 53.9,
       "dew_point_mean_c": 15.24,
       "delta_t_mean_c": 6.37,
-      "gdd_base10": 15.14,
+      "gdd_base10": 15.13,
       "rainfall_mm": null,
-      "samples": 19
+      "samples": 22
     }
   ],
   "weekly": [
