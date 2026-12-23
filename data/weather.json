@@ -4,24 +4,24 @@
     "location": "Upper Horton, NSW",
     "elevation_m": 384
   },
-  "generated_at": "2026-12-23T16:21:01.737136+11:00",
+  "generated_at": "2026-12-23T16:28:01.298571+11:00",
   "current": {
-    "temp_c": 29.17,
-    "temp_updated_at": "2026-12-23T16:20:54.434445+11:00",
+    "temp_c": 29.07,
+    "temp_updated_at": "2026-12-23T16:27:55.657734+11:00",
     "today_min_c": 24.74,
     "today_max_c": 29.45,
-    "pressure_sea_level_hpa": 1000.78,
-    "pressure_updated_at": "2026-12-23T16:20:54.434634+11:00",
+    "pressure_sea_level_hpa": 1000.74,
+    "pressure_updated_at": "2026-12-23T16:27:55.657960+11:00",
     "pressure_trend": {
-      "delta_3h_hpa": -3.0,
-      "direction": "falling_fast",
-      "label": "Falling fast (front/change possible)",
-      "alert": true
+      "delta_3h_hpa": -2.9,
+      "direction": "falling",
+      "label": "Falling",
+      "alert": false
     },
     "humidity_rh": 38.5,
     "today_min_humidity_rh": 35.1,
-    "dew_point_c": 13.62,
-    "delta_t_c": 9.67,
+    "dew_point_c": 13.53,
+    "delta_t_c": 9.66,
     "spray_window": {
       "status": "marginal",
       "label": "Marginal \u2014 caution (8\u201310 \u00b0C)"
@@ -76,7 +76,7 @@
     {
       "ts": "2026-12-22T16:00:00+11:00",
       "label": "16:00",
-      "hpa": 1006.44
+      "hpa": 1006.38
     },
     {
       "ts": "2026-12-22T17:00:00+11:00",
@@ -298,19 +298,19 @@
     },
     {
       "date": "2026-12-23",
-      "temp_mean_c": 26.92,
+      "temp_mean_c": 26.94,
       "temp_min_c": 24.74,
       "temp_max_c": 29.45,
-      "pressure_mean_hpa": 1006.87,
+      "pressure_mean_hpa": 1006.82,
       "pressure_min_hpa": 1000.66,
       "pressure_max_hpa": 1009.78,
-      "humidity_mean_rh": 50.9,
+      "humidity_mean_rh": 50.8,
       "humidity_min_rh": 35.1,
-      "dew_point_mean_c": 15.57,
-      "delta_t_mean_c": 7.3,
+      "dew_point_mean_c": 15.56,
+      "delta_t_mean_c": 7.32,
       "gdd_base10": 17.09,
       "rainfall_mm": null,
-      "samples": 636
+      "samples": 642
     }
   ],
   "weekly": [
@@ -323,7 +323,7 @@
       "week_start": "2026-12-14"
     },
     {
-      "temp_mean_c": 26.38,
+      "temp_mean_c": 26.39,
       "temp_min_c": 19.52,
       "temp_max_c": 31.76,
       "days": 3,
