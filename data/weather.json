@@ -4,24 +4,24 @@
     "location": "Upper Horton, NSW",
     "elevation_m": 384
   },
-  "generated_at": "2026-12-23T19:21:01.529899+11:00",
+  "generated_at": "2026-12-23T19:28:01.658012+11:00",
   "current": {
-    "temp_c": 26.64,
-    "temp_updated_at": "2026-12-23T19:20:25.818395+11:00",
+    "temp_c": 26.55,
+    "temp_updated_at": "2026-12-23T19:27:27.043411+11:00",
     "today_min_c": 24.74,
     "today_max_c": 29.45,
-    "pressure_sea_level_hpa": 1002.64,
-    "pressure_updated_at": "2026-12-23T19:20:25.818623+11:00",
+    "pressure_sea_level_hpa": 1002.48,
+    "pressure_updated_at": "2026-12-23T19:27:27.043615+11:00",
     "pressure_trend": {
-      "delta_3h_hpa": 1.86,
+      "delta_3h_hpa": 1.74,
       "direction": "rising",
       "label": "Rising",
       "alert": false
     },
-    "humidity_rh": 46.1,
+    "humidity_rh": 46.2,
     "today_min_humidity_rh": 34.8,
-    "dew_point_c": 14.11,
-    "delta_t_c": 7.87,
+    "dew_point_c": 14.07,
+    "delta_t_c": 7.84,
     "spray_window": {
       "status": "ideal",
       "label": "Ideal spray window (2\u20138 \u00b0C)"
@@ -76,7 +76,7 @@
     {
       "ts": "2026-12-22T19:00:00+11:00",
       "label": "19:00",
-      "hpa": 1006.66
+      "hpa": 1006.7
     },
     {
       "ts": "2026-12-22T20:00:00+11:00",
@@ -196,7 +196,7 @@
     {
       "ts": "2026-12-23T19:00:00+11:00",
       "label": "19:00",
-      "hpa": 1003.11
+      "hpa": 1002.96
     }
   ],
   "daily": [
@@ -298,19 +298,19 @@
     },
     {
       "date": "2026-12-23",
-      "temp_mean_c": 27.08,
+      "temp_mean_c": 27.07,
       "temp_min_c": 24.74,
       "temp_max_c": 29.45,
-      "pressure_mean_hpa": 1006.13,
+      "pressure_mean_hpa": 1006.1,
       "pressure_min_hpa": 1000.34,
       "pressure_max_hpa": 1009.78,
-      "humidity_mean_rh": 49.4,
+      "humidity_mean_rh": 49.3,
       "humidity_min_rh": 34.8,
       "dew_point_mean_c": 15.18,
       "delta_t_mean_c": 7.58,
       "gdd_base10": 17.09,
       "rainfall_mm": null,
-      "samples": 781
+      "samples": 787
     }
   ],
   "weekly": [
