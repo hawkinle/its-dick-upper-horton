@@ -4,24 +4,24 @@
     "location": "Upper Horton, NSW",
     "elevation_m": 384
   },
-  "generated_at": "2026-12-24T01:21:01.553896+11:00",
+  "generated_at": "2026-12-24T01:28:01.660648+11:00",
   "current": {
-    "temp_c": 25.04,
-    "temp_updated_at": "2026-12-24T01:20:28.709453+11:00",
-    "today_min_c": 25.04,
+    "temp_c": 25.02,
+    "temp_updated_at": "2026-12-24T01:26:29.760900+11:00",
+    "today_min_c": 25.02,
     "today_max_c": 25.17,
-    "pressure_sea_level_hpa": 1002.37,
-    "pressure_updated_at": "2026-12-24T01:20:28.709662+11:00",
+    "pressure_sea_level_hpa": 1002.45,
+    "pressure_updated_at": "2026-12-24T01:27:29.934990+11:00",
     "pressure_trend": {
-      "delta_3h_hpa": -0.59,
+      "delta_3h_hpa": -0.19,
       "direction": "steady",
       "label": "Steady",
       "alert": false
     },
     "humidity_rh": 54.6,
     "today_min_humidity_rh": 53.9,
-    "dew_point_c": 15.26,
-    "delta_t_c": 6.31,
+    "dew_point_c": 15.25,
+    "delta_t_c": 6.3,
     "spray_window": {
       "status": "ideal",
       "label": "Ideal spray window (2\u20138 \u00b0C)"
@@ -76,7 +76,7 @@
     {
       "ts": "2026-12-23T01:00:00+11:00",
       "label": "01:00",
-      "hpa": 1009.15
+      "hpa": 1009.1
     },
     {
       "ts": "2026-12-23T02:00:00+11:00",
@@ -196,7 +196,7 @@
     {
       "ts": "2026-12-24T01:00:00+11:00",
       "label": "01:00",
-      "hpa": 1002.25
+      "hpa": 1002.29
     }
   ],
   "daily": [
@@ -315,18 +315,18 @@
     {
       "date": "2026-12-24",
       "temp_mean_c": 25.11,
-      "temp_min_c": 25.04,
+      "temp_min_c": 25.02,
       "temp_max_c": 25.17,
       "pressure_mean_hpa": 1002.45,
       "pressure_min_hpa": 1002.2,
       "pressure_max_hpa": 1002.77,
-      "humidity_mean_rh": 54.3,
+      "humidity_mean_rh": 54.4,
       "humidity_min_rh": 53.9,
       "dew_point_mean_c": 15.25,
-      "delta_t_mean_c": 6.36,
-      "gdd_base10": 15.11,
+      "delta_t_mean_c": 6.35,
+      "gdd_base10": 15.09,
       "rainfall_mm": null,
-      "samples": 31
+      "samples": 33
     }
   ],
   "weekly": [
