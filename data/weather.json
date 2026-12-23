@@ -4,24 +4,24 @@
     "location": "Upper Horton, NSW",
     "elevation_m": 384
   },
-  "generated_at": "2026-12-23T21:21:01.595647+11:00",
+  "generated_at": "2026-12-23T21:28:01.651401+11:00",
   "current": {
-    "temp_c": 25.43,
-    "temp_updated_at": "2026-12-23T21:20:46.862473+11:00",
+    "temp_c": 25.39,
+    "temp_updated_at": "2026-12-23T21:27:48.088510+11:00",
     "today_min_c": 24.74,
     "today_max_c": 29.45,
-    "pressure_sea_level_hpa": 1003.13,
-    "pressure_updated_at": "2026-12-23T21:20:46.862629+11:00",
+    "pressure_sea_level_hpa": 1002.76,
+    "pressure_updated_at": "2026-12-23T21:27:48.088687+11:00",
     "pressure_trend": {
-      "delta_3h_hpa": -0.56,
-      "direction": "steady",
-      "label": "Steady",
+      "delta_3h_hpa": -1.12,
+      "direction": "falling",
+      "label": "Falling",
       "alert": false
     },
-    "humidity_rh": 50.4,
+    "humidity_rh": 50.5,
     "today_min_humidity_rh": 34.8,
-    "dew_point_c": 14.39,
-    "delta_t_c": 6.99,
+    "dew_point_c": 14.36,
+    "delta_t_c": 6.98,
     "spray_window": {
       "status": "ideal",
       "label": "Ideal spray window (2\u20138 \u00b0C)"
@@ -76,7 +76,7 @@
     {
       "ts": "2026-12-22T21:00:00+11:00",
       "label": "21:00",
-      "hpa": 1009.08
+      "hpa": 1009.15
     },
     {
       "ts": "2026-12-22T22:00:00+11:00",
@@ -196,7 +196,7 @@
     {
       "ts": "2026-12-23T21:00:00+11:00",
       "label": "21:00",
-      "hpa": 1003.03
+      "hpa": 1003.01
     }
   ],
   "daily": [
@@ -298,10 +298,10 @@
     },
     {
       "date": "2026-12-23",
-      "temp_mean_c": 26.96,
+      "temp_mean_c": 26.95,
       "temp_min_c": 24.74,
       "temp_max_c": 29.45,
-      "pressure_mean_hpa": 1005.79,
+      "pressure_mean_hpa": 1005.77,
       "pressure_min_hpa": 1000.34,
       "pressure_max_hpa": 1009.78,
       "humidity_mean_rh": 49.2,
@@ -310,7 +310,7 @@
       "delta_t_mean_c": 7.57,
       "gdd_base10": 17.09,
       "rainfall_mm": null,
-      "samples": 876
+      "samples": 880
     }
   ],
   "weekly": [
