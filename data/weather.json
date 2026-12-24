@@ -4,24 +4,24 @@
     "location": "Upper Horton, NSW",
     "elevation_m": 384
   },
-  "generated_at": "2026-12-24T19:42:02.031815+11:00",
+  "generated_at": "2026-12-24T19:49:02.037792+11:00",
   "current": {
-    "temp_c": 23.93,
-    "temp_updated_at": "2026-12-24T19:41:09.812168+11:00",
+    "temp_c": 23.92,
+    "temp_updated_at": "2026-12-24T19:48:11.037844+11:00",
     "today_min_c": 21.4,
     "today_max_c": 25.92,
-    "pressure_sea_level_hpa": 1004.8,
-    "pressure_updated_at": "2026-12-24T19:40:09.638170+11:00",
+    "pressure_sea_level_hpa": 1004.87,
+    "pressure_updated_at": "2026-12-24T19:47:10.863929+11:00",
     "pressure_trend": {
-      "delta_3h_hpa": 2.08,
+      "delta_3h_hpa": 2.02,
       "direction": "rising",
       "label": "Rising",
       "alert": false
     },
-    "humidity_rh": 30.4,
+    "humidity_rh": 30.7,
     "today_min_humidity_rh": 26.6,
-    "dew_point_c": 5.51,
-    "delta_t_c": 10.06,
+    "dew_point_c": 5.62,
+    "delta_t_c": 10.01,
     "spray_window": {
       "status": "too_dry",
       "label": "High evaporation (>10 \u00b0C)"
@@ -76,7 +76,7 @@
     {
       "ts": "2026-12-23T19:00:00+11:00",
       "label": "19:00",
-      "hpa": 1002.51
+      "hpa": 1002.55
     },
     {
       "ts": "2026-12-23T20:00:00+11:00",
@@ -196,7 +196,7 @@
     {
       "ts": "2026-12-24T19:00:00+11:00",
       "label": "19:00",
-      "hpa": 1004.54
+      "hpa": 1004.57
     }
   ],
   "daily": [
@@ -317,16 +317,16 @@
       "temp_mean_c": 23.71,
       "temp_min_c": 21.4,
       "temp_max_c": 25.92,
-      "pressure_mean_hpa": 1003.76,
+      "pressure_mean_hpa": 1003.77,
       "pressure_min_hpa": 1002.2,
       "pressure_max_hpa": 1005.27,
-      "humidity_mean_rh": 41.1,
+      "humidity_mean_rh": 41.0,
       "humidity_min_rh": 26.6,
-      "dew_point_mean_c": 9.12,
-      "delta_t_mean_c": 8.42,
+      "dew_point_mean_c": 9.09,
+      "delta_t_mean_c": 8.43,
       "gdd_base10": 13.66,
       "rainfall_mm": null,
-      "samples": 805
+      "samples": 810
     }
   ],
   "weekly": [
@@ -363,7 +363,7 @@
       "pressure_min_hpa": 1000.34,
       "pressure_max_hpa": 1017.82,
       "humidity_min_rh": 26.6,
-      "humidity_mean_rh": 46.8,
+      "humidity_mean_rh": 46.7,
       "dew_point_mean_c": 13.0,
       "delta_t_mean_c": 7.8
     }
