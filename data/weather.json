@@ -4,24 +4,24 @@
     "location": "Upper Horton, NSW",
     "elevation_m": 384
   },
-  "generated_at": "2026-12-24T19:56:01.357668+11:00",
+  "generated_at": "2026-12-24T20:00:01.762876+11:00",
   "current": {
-    "temp_c": 23.9,
-    "temp_updated_at": "2026-12-24T19:54:12.088734+11:00",
+    "temp_c": 23.92,
+    "temp_updated_at": "2026-12-24T19:59:12.961112+11:00",
     "today_min_c": 21.4,
     "today_max_c": 25.92,
-    "pressure_sea_level_hpa": 1004.83,
-    "pressure_updated_at": "2026-12-24T19:55:12.262776+11:00",
+    "pressure_sea_level_hpa": 1004.86,
+    "pressure_updated_at": "2026-12-24T19:59:12.961227+11:00",
     "pressure_trend": {
-      "delta_3h_hpa": 1.91,
+      "delta_3h_hpa": 1.83,
       "direction": "rising",
       "label": "Rising",
       "alert": false
     },
-    "humidity_rh": 30.9,
+    "humidity_rh": 31.3,
     "today_min_humidity_rh": 26.6,
-    "dew_point_c": 5.72,
-    "delta_t_c": 9.96,
+    "dew_point_c": 5.92,
+    "delta_t_c": 9.9,
     "spray_window": {
       "status": "marginal",
       "label": "Marginal \u2014 caution (8\u201310 \u00b0C)"
@@ -73,11 +73,6 @@
     "wet_days": 0
   },
   "pressure_24h": [
-    {
-      "ts": "2026-12-23T19:00:00+11:00",
-      "label": "19:00",
-      "hpa": 1002.57
-    },
     {
       "ts": "2026-12-23T20:00:00+11:00",
       "label": "20:00",
@@ -196,7 +191,7 @@
     {
       "ts": "2026-12-24T19:00:00+11:00",
       "label": "19:00",
-      "hpa": 1004.61
+      "hpa": 1004.62
     }
   ],
   "daily": [
@@ -317,16 +312,16 @@
       "temp_mean_c": 23.72,
       "temp_min_c": 21.4,
       "temp_max_c": 25.92,
-      "pressure_mean_hpa": 1003.77,
+      "pressure_mean_hpa": 1003.78,
       "pressure_min_hpa": 1002.2,
       "pressure_max_hpa": 1005.27,
       "humidity_mean_rh": 40.9,
       "humidity_min_rh": 26.6,
-      "dew_point_mean_c": 9.08,
+      "dew_point_mean_c": 9.06,
       "delta_t_mean_c": 8.44,
       "gdd_base10": 13.66,
       "rainfall_mm": null,
-      "samples": 815
+      "samples": 819
     }
   ],
   "weekly": [
