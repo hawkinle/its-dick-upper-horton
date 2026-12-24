@@ -4,27 +4,27 @@
     "location": "Upper Horton, NSW",
     "elevation_m": 384
   },
-  "generated_at": "2026-12-24T16:28:01.616631+11:00",
+  "generated_at": "2026-12-24T16:35:01.721426+11:00",
   "current": {
-    "temp_c": 25.09,
-    "temp_updated_at": "2026-12-24T16:27:34.939379+11:00",
+    "temp_c": 25.4,
+    "temp_updated_at": "2026-12-24T16:34:36.164242+11:00",
     "today_min_c": 21.4,
     "today_max_c": 25.92,
-    "pressure_sea_level_hpa": 1002.88,
-    "pressure_updated_at": "2026-12-24T16:27:34.939475+11:00",
+    "pressure_sea_level_hpa": 1002.76,
+    "pressure_updated_at": "2026-12-24T16:34:36.164355+11:00",
     "pressure_trend": {
-      "delta_3h_hpa": -1.28,
+      "delta_3h_hpa": -1.39,
       "direction": "falling",
       "label": "Falling",
       "alert": false
     },
-    "humidity_rh": 28.9,
+    "humidity_rh": 33.5,
     "today_min_humidity_rh": 27.3,
-    "dew_point_c": 5.74,
-    "delta_t_c": 10.65,
+    "dew_point_c": 8.17,
+    "delta_t_c": 9.85,
     "spray_window": {
-      "status": "too_dry",
-      "label": "High evaporation (>10 \u00b0C)"
+      "status": "marginal",
+      "label": "Marginal \u2014 caution (8\u201310 \u00b0C)"
     }
   },
   "summary": {
@@ -314,19 +314,19 @@
     },
     {
       "date": "2026-12-24",
-      "temp_mean_c": 23.46,
+      "temp_mean_c": 23.48,
       "temp_min_c": 21.4,
       "temp_max_c": 25.92,
-      "pressure_mean_hpa": 1003.81,
+      "pressure_mean_hpa": 1003.8,
       "pressure_min_hpa": 1002.2,
       "pressure_max_hpa": 1005.27,
-      "humidity_mean_rh": 43.5,
+      "humidity_mean_rh": 43.4,
       "humidity_min_rh": 27.3,
-      "dew_point_mean_c": 9.93,
-      "delta_t_mean_c": 7.95,
+      "dew_point_mean_c": 9.9,
+      "delta_t_mean_c": 7.97,
       "gdd_base10": 13.66,
       "rainfall_mm": null,
-      "samples": 649
+      "samples": 655
     }
   ],
   "weekly": [
@@ -339,7 +339,7 @@
       "week_start": "2026-12-14"
     },
     {
-      "temp_mean_c": 25.63,
+      "temp_mean_c": 25.64,
       "temp_min_c": 19.52,
       "temp_max_c": 31.76,
       "days": 4,
