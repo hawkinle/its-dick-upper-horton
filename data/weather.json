@@ -4,24 +4,24 @@
     "location": "Upper Horton, NSW",
     "elevation_m": 384
   },
-  "generated_at": "2026-12-24T15:56:01.245150+11:00",
+  "generated_at": "2026-12-24T16:00:01.529085+11:00",
   "current": {
-    "temp_c": 25.58,
-    "temp_updated_at": "2026-12-24T15:55:29.315333+11:00",
+    "temp_c": 25.41,
+    "temp_updated_at": "2026-12-24T15:59:30.012873+11:00",
     "today_min_c": 21.4,
     "today_max_c": 25.92,
-    "pressure_sea_level_hpa": 1002.68,
-    "pressure_updated_at": "2026-12-24T15:55:29.315450+11:00",
+    "pressure_sea_level_hpa": 1002.76,
+    "pressure_updated_at": "2026-12-24T15:59:30.013065+11:00",
     "pressure_trend": {
-      "delta_3h_hpa": -1.67,
+      "delta_3h_hpa": -1.44,
       "direction": "falling",
       "label": "Falling",
       "alert": false
     },
-    "humidity_rh": 27.3,
+    "humidity_rh": 27.8,
     "today_min_humidity_rh": 27.3,
-    "dew_point_c": 5.36,
-    "delta_t_c": 11.09,
+    "dew_point_c": 5.47,
+    "delta_t_c": 10.94,
     "spray_window": {
       "status": "too_dry",
       "label": "High evaporation (>10 \u00b0C)"
@@ -29,7 +29,7 @@
   },
   "summary": {
     "rolling_7d": {
-      "temp_mean_c": 25.19,
+      "temp_mean_c": 25.2,
       "temp_min_c": 19.52,
       "temp_max_c": 31.76,
       "days": 7
@@ -73,11 +73,6 @@
     "wet_days": 0
   },
   "pressure_24h": [
-    {
-      "ts": "2026-12-23T15:00:00+11:00",
-      "label": "15:00",
-      "hpa": 1000.83
-    },
     {
       "ts": "2026-12-23T16:00:00+11:00",
       "label": "16:00",
@@ -314,19 +309,19 @@
     },
     {
       "date": "2026-12-24",
-      "temp_mean_c": 23.36,
+      "temp_mean_c": 23.38,
       "temp_min_c": 21.4,
       "temp_max_c": 25.92,
       "pressure_mean_hpa": 1003.84,
       "pressure_min_hpa": 1002.2,
       "pressure_max_hpa": 1005.27,
-      "humidity_mean_rh": 44.1,
+      "humidity_mean_rh": 44.0,
       "humidity_min_rh": 27.3,
-      "dew_point_mean_c": 10.09,
-      "delta_t_mean_c": 7.84,
+      "dew_point_mean_c": 10.07,
+      "delta_t_mean_c": 7.86,
       "gdd_base10": 13.66,
       "rainfall_mm": null,
-      "samples": 618
+      "samples": 622
     }
   ],
   "weekly": [
