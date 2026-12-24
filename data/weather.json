@@ -4,24 +4,24 @@
     "location": "Upper Horton, NSW",
     "elevation_m": 384
   },
-  "generated_at": "2026-12-24T20:56:01.967128+11:00",
+  "generated_at": "2026-12-24T21:00:01.210397+11:00",
   "current": {
-    "temp_c": 23.64,
-    "temp_updated_at": "2026-12-24T20:55:22.784754+11:00",
+    "temp_c": 23.56,
+    "temp_updated_at": "2026-12-24T20:59:23.483122+11:00",
     "today_min_c": 21.4,
     "today_max_c": 25.92,
-    "pressure_sea_level_hpa": 1005.48,
-    "pressure_updated_at": "2026-12-24T20:55:22.784898+11:00",
+    "pressure_sea_level_hpa": 1005.58,
+    "pressure_updated_at": "2026-12-24T20:59:23.483214+11:00",
     "pressure_trend": {
-      "delta_3h_hpa": 2.42,
+      "delta_3h_hpa": 2.45,
       "direction": "rising",
       "label": "Rising",
       "alert": false
     },
-    "humidity_rh": 34.7,
+    "humidity_rh": 34.8,
     "today_min_humidity_rh": 26.6,
-    "dew_point_c": 7.17,
-    "delta_t_c": 9.24,
+    "dew_point_c": 7.14,
+    "delta_t_c": 9.2,
     "spray_window": {
       "status": "marginal",
       "label": "Marginal \u2014 caution (8\u201310 \u00b0C)"
@@ -73,11 +73,6 @@
     "wet_days": 0
   },
   "pressure_24h": [
-    {
-      "ts": "2026-12-23T20:00:00+11:00",
-      "label": "20:00",
-      "hpa": 1003.26
-    },
     {
       "ts": "2026-12-23T21:00:00+11:00",
       "label": "21:00",
@@ -196,7 +191,7 @@
     {
       "ts": "2026-12-24T20:00:00+11:00",
       "label": "20:00",
-      "hpa": 1005.12
+      "hpa": 1005.15
     }
   ],
   "daily": [
@@ -319,14 +314,14 @@
       "temp_max_c": 25.92,
       "pressure_mean_hpa": 1003.84,
       "pressure_min_hpa": 1002.2,
-      "pressure_max_hpa": 1005.48,
+      "pressure_max_hpa": 1005.58,
       "humidity_mean_rh": 40.5,
       "humidity_min_rh": 26.6,
-      "dew_point_mean_c": 8.96,
+      "dew_point_mean_c": 8.95,
       "delta_t_mean_c": 8.49,
       "gdd_base10": 13.66,
       "rainfall_mm": null,
-      "samples": 863
+      "samples": 867
     }
   ],
   "weekly": [
