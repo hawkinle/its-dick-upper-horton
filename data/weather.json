@@ -4,7 +4,7 @@
     "location": "Upper Horton, NSW",
     "elevation_m": 384
   },
-  "generated_at": "2026-12-25T21:00:01.409446+11:00",
+  "generated_at": "2026-12-25T21:07:01.148831+11:00",
   "current": {
     "temp_c": 23.58,
     "temp_updated_at": "2026-12-24T21:00:23.658414+11:00",
@@ -72,13 +72,7 @@
     "monthly_rain_median_mm": null,
     "wet_days": 0
   },
-  "pressure_24h": [
-    {
-      "ts": "2026-12-24T21:00:00+11:00",
-      "label": "21:00",
-      "hpa": 1005.61
-    }
-  ],
+  "pressure_24h": [],
   "daily": [
     {
       "date": "2026-12-17",
