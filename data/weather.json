@@ -4,7 +4,7 @@
     "location": "Upper Horton, NSW",
     "elevation_m": 384
   },
-  "generated_at": "2026-12-27T17:28:01.409276+11:00",
+  "generated_at": "2026-12-27T17:34:08.404787+11:00",
   "current": {
     "temp_c": 27.73,
     "temp_updated_at": "2026-12-27T15:16:25.666526+11:00",
@@ -25,6 +25,33 @@
     "spray_window": {
       "status": "too_dry",
       "label": "High evaporation (>10 \u00b0C)"
+    },
+    "thi": 73.3,
+    "heat_stress": {
+      "status": "alert",
+      "label": "Alert (72\u201378)"
+    },
+    "overnight_recovery": {
+      "cool_hours": null,
+      "observed_hours": 0,
+      "threshold_c": 22.0
+    },
+    "vpd_kpa": 2.42,
+    "vpd_status": {
+      "status": "drying",
+      "label": "Good hay curing / drying (1.2\u20132.5 kPa)"
+    },
+    "frost_risk": {
+      "status": "low",
+      "label": "Low frost risk"
+    },
+    "rainfall": {
+      "today_mm": null,
+      "since_9am_mm": null,
+      "bom_24h_to_9am_mm": null,
+      "last_7d_mm": null,
+      "rate_mm_h": null,
+      "days_since_rain": null
     }
   },
   "summary": {
@@ -32,7 +59,8 @@
       "temp_mean_c": 25.85,
       "temp_min_c": 19.52,
       "temp_max_c": 31.76,
-      "days": 5
+      "days": 5,
+      "rainfall_mm": null
     },
     "current_month": {
       "temp_mean_c": 25.73,
@@ -45,7 +73,19 @@
       "temp_mean_c": 25.73,
       "temp_min_c": 19.52,
       "temp_max_c": 31.76,
-      "days": 9
+      "days": 9,
+      "rainfall_mm": null,
+      "rainfall_avg_mm": 74.2,
+      "rainfall_pct_of_avg": null
+    },
+    "rolling_90d": {
+      "temp_mean_c": 25.73,
+      "temp_min_c": 19.52,
+      "temp_max_c": 31.76,
+      "days": 9,
+      "rainfall_mm": null,
+      "rainfall_avg_mm": 206.3,
+      "rainfall_pct_of_avg": null
     }
   },
   "climate": {

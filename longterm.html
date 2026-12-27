@@ -731,6 +731,26 @@
         <div class="card-footer" id="sub-rain-ytd">Tipping gauge ready — awaiting GP14</div>
       </div>
 
+      <div class="card" id="card-rain-rolling">
+        <div>
+          <div class="card-head">
+            <div class="card-label">Rolling 30d &amp; 90d Rain</div>
+            <span class="card-badge">vs BOM Avg</span>
+          </div>
+          <div class="mini-stats" style="margin-top: 4px;">
+            <div class="mini-stat">
+              <span class="mini-stat-k">30-Day</span>
+              <span class="mini-stat-v" id="val-rain-30d">--</span>
+            </div>
+            <div class="mini-stat">
+              <span class="mini-stat-k">90-Day</span>
+              <span class="mini-stat-v" id="val-rain-90d">--</span>
+            </div>
+          </div>
+        </div>
+        <div class="card-footer" id="sub-rain-rolling">Awaiting GP14 rainfall history</div>
+      </div>
+
       <div class="card" id="card-rain-mode">
         <div>
           <div class="card-head">
@@ -1033,6 +1053,29 @@
           document.getElementById("sub-rain-ytd").textContent =
             "Tipping gauge ready — awaiting " + (climate.rain_gauge_pin || "GP14");
         }
+
+        // Rolling 30d & 90d Rainfall vs BOM average
+        const sum = data.summary || {};
+        const r30 = sum.rolling_30d || {};
+        const r90 = sum.rolling_90d || {};
+        document.getElementById("val-rain-30d").textContent =
+          r30.rainfall_mm !== null && r30.rainfall_mm !== undefined
+            ? fmtNum(r30.rainfall_mm, 1) + " mm"
+            : "--";
+        document.getElementById("val-rain-90d").textContent =
+          r90.rainfall_mm !== null && r90.rainfall_mm !== undefined
+            ? fmtNum(r90.rainfall_mm, 1) + " mm"
+            : "--";
+        const rollParts = [];
+        if (r30.rainfall_pct_of_avg !== null && r30.rainfall_pct_of_avg !== undefined) {
+          rollParts.push("30d: " + fmtNum(r30.rainfall_pct_of_avg, 0) + "% of " + fmtNum(r30.rainfall_avg_mm, 1) + " mm");
+        }
+        if (r90.rainfall_pct_of_avg !== null && r90.rainfall_pct_of_avg !== undefined) {
+          rollParts.push("90d: " + fmtNum(r90.rainfall_pct_of_avg, 0) + "% of " + fmtNum(r90.rainfall_avg_mm, 1) + " mm");
+        }
+        document.getElementById("sub-rain-rolling").textContent = rollParts.length
+          ? rollParts.join(" · ")
+          : "Awaiting " + (climate.rain_gauge_pin || "GP14") + " rainfall history";
 
         // Mode & Median Rainfall card
         const annualAvg = climate.annual_avg_rain_mm || 688.2;
