@@ -4,46 +4,46 @@
     "location": "Upper Horton, NSW",
     "elevation_m": 384
   },
-  "generated_at": "2026-12-28T23:56:01.459007+11:00",
+  "generated_at": "2026-12-29T00:00:01.537250+11:00",
   "current": {
-    "temp_c": 27.73,
-    "temp_updated_at": "2026-12-27T15:16:25.666526+11:00",
+    "temp_c": null,
+    "temp_updated_at": null,
     "today_min_c": null,
     "today_max_c": null,
-    "pressure_sea_level_hpa": 1007.85,
-    "pressure_updated_at": "2026-12-27T15:16:25.666646+11:00",
+    "pressure_sea_level_hpa": null,
+    "pressure_updated_at": null,
     "pressure_trend": {
-      "delta_3h_hpa": -0.42,
+      "delta_3h_hpa": null,
       "direction": "steady",
-      "label": "Steady",
+      "label": "Collecting 3h trend",
       "alert": false
     },
-    "humidity_rh": 35.1,
+    "humidity_rh": null,
     "today_min_humidity_rh": null,
-    "dew_point_c": 10.92,
-    "delta_t_c": 10.05,
+    "dew_point_c": null,
+    "delta_t_c": null,
     "spray_window": {
-      "status": "too_dry",
-      "label": "High evaporation (>10 \u00b0C)"
+      "status": "unknown",
+      "label": "Awaiting Delta-T"
     },
-    "thi": 73.3,
+    "thi": null,
     "heat_stress": {
-      "status": "alert",
-      "label": "Alert (72\u201378)"
+      "status": "unknown",
+      "label": "Awaiting Temp & RH"
     },
     "overnight_recovery": {
       "cool_hours": null,
       "observed_hours": 0,
       "threshold_c": 22.0
     },
-    "vpd_kpa": 2.42,
+    "vpd_kpa": null,
     "vpd_status": {
-      "status": "drying",
-      "label": "Good hay curing / drying (1.2\u20132.5 kPa)"
+      "status": "unknown",
+      "label": "Awaiting Temp & RH"
     },
     "frost_risk": {
-      "status": "low",
-      "label": "Low frost risk"
+      "status": "unknown",
+      "label": "Awaiting dew point"
     },
     "rainfall": {
       "today_mm": null,
@@ -56,10 +56,10 @@
   },
   "summary": {
     "rolling_7d": {
-      "temp_mean_c": 25.87,
+      "temp_mean_c": 25.68,
       "temp_min_c": 21.4,
       "temp_max_c": 29.45,
-      "days": 4,
+      "days": 3,
       "rainfall_mm": null
     },
     "current_month": {
@@ -84,7 +84,7 @@
       "temp_max_c": 31.76,
       "days": 9,
       "rainfall_mm": null,
-      "rainfall_avg_mm": 207.3,
+      "rainfall_avg_mm": 208.4,
       "rainfall_pct_of_avg": null
     }
   },
