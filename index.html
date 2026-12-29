@@ -1476,6 +1476,33 @@
       let dailyRainChartInstance = null;
       let activeMode = "daily";
 
+      // ------------------------------------------------------------------
+      // FEED-STATE HONESTY GATE — do not remove or weaken this block.
+      // The exporter sets feed_status ("online" / "degraded" / "offline") from
+      // Home Assistant's actual sensor states. When it is "offline" the current
+      // sensor values are None; this function renders an EXPLICIT offline state
+      // and the gate below refuses to draw any live reading.
+      //
+      // The null-tolerance in fmtNum()/animateValue() is a SECOND line of
+      // defence only. If you rely on it alone, a future change that renders a
+      // placeholder or default on null will silently present a dead feed as
+      // live again — with no change on the exporter side. The page's honesty
+      // depends on this gate.
+      // ------------------------------------------------------------------
+      const FEED_OFFLINE = () =>
+        String((payloadData && payloadData.feed_status) || "")
+          .toLowerCase() === "offline";
+
+      function showFeedOffline() {
+        const feelEl = document.getElementById("badge-temp-feel");
+        if (feelEl) feelEl.textContent = "Station offline";
+        document.getElementById("val-current-temp").textContent = "—";
+        showBanner(
+          "Station offline — the Upper Horton station isn't reporting right now. " +
+            "Temperature, pressure and live paddock values may be from the last known report."
+        );
+      }
+
       function updateHero(data) {
         const cur = data.current || {};
         const trend = cur.pressure_trend || {};
@@ -1534,6 +1561,16 @@
           } else {
             staleEl.style.display = "none";
           }
+        }
+
+        // FEED-STATE GATE (see honesty comment above): when the exporter marks
+        // the feed offline we render an explicit offline state and do NOT draw
+        // any live current reading. This branch is the page's primary honesty
+        // guard; the null-tolerance in fmtNum()/animateValue() below is only a
+        // fallback. It must run before any live value is rendered.
+        if (FEED_OFFLINE()) {
+          showFeedOffline();
+          return;
         }
 
         updateHero(data);
