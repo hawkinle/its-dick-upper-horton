@@ -4,7 +4,7 @@
     "location": "Upper Horton, NSW",
     "elevation_m": 384
   },
-  "generated_at": "2026-12-30T18:35:01.742766+11:00",
+  "generated_at": "2026-12-30T18:42:02.200286+11:00",
   "feed_status": "online",
   "sensor_status": {
     "temperature": "online",
@@ -14,27 +14,27 @@
     "delta_t": "online"
   },
   "current": {
-    "temp_c": 30.38,
-    "temp_updated_at": "2026-12-30T18:34:32.446733+11:00",
-    "today_min_c": 30.21,
+    "temp_c": 29.84,
+    "temp_updated_at": "2026-12-30T18:41:33.641788+11:00",
+    "today_min_c": 29.84,
     "today_max_c": 33.61,
-    "pressure_sea_level_hpa": 997.95,
-    "pressure_updated_at": "2026-12-30T18:34:32.446805+11:00",
+    "pressure_sea_level_hpa": 998.19,
+    "pressure_updated_at": "2026-12-30T18:41:33.641861+11:00",
     "pressure_trend": {
-      "delta_3h_hpa": 1.59,
+      "delta_3h_hpa": 1.83,
       "direction": "rising",
       "label": "Rising",
       "alert": false
     },
-    "humidity_rh": 32.1,
+    "humidity_rh": 31.4,
     "today_min_humidity_rh": 25.7,
-    "dew_point_c": 11.91,
-    "delta_t_c": 11.25,
+    "dew_point_c": 11.08,
+    "delta_t_c": 11.29,
     "spray_window": {
       "status": "too_dry",
       "label": "High evaporation (>10 \u00b0C)"
     },
-    "thi": 75.8,
+    "thi": 75.1,
     "heat_stress": {
       "status": "alert",
       "label": "Alert (72\u201378)"
@@ -44,7 +44,7 @@
       "observed_hours": 0,
       "threshold_c": 22.0
     },
-    "vpd_kpa": 2.94,
+    "vpd_kpa": 2.88,
     "vpd_status": {
       "status": "stress",
       "label": "High drying / fuel stress (>2.5 kPa)"
@@ -64,21 +64,21 @@
   },
   "summary": {
     "rolling_7d": {
-      "temp_mean_c": 27.46,
+      "temp_mean_c": 27.43,
       "temp_min_c": 21.4,
       "temp_max_c": 33.61,
       "days": 4,
       "rainfall_mm": 0.0
     },
     "current_month": {
-      "temp_mean_c": 26.48,
+      "temp_mean_c": 26.46,
       "temp_min_c": 19.52,
       "temp_max_c": 33.61,
       "days": 11,
       "month": "2026-12"
     },
     "rolling_30d": {
-      "temp_mean_c": 26.48,
+      "temp_mean_c": 26.46,
       "temp_min_c": 19.52,
       "temp_max_c": 33.61,
       "days": 11,
@@ -87,7 +87,7 @@
       "rainfall_pct_of_avg": 0.0
     },
     "rolling_90d": {
-      "temp_mean_c": 26.48,
+      "temp_mean_c": 26.46,
       "temp_min_c": 19.52,
       "temp_max_c": 33.61,
       "days": 11,
@@ -129,7 +129,7 @@
     {
       "ts": "2026-12-30T18:00:00+11:00",
       "label": "18:00",
-      "hpa": 996.84
+      "hpa": 997.12
     }
   ],
   "daily": [
@@ -295,19 +295,19 @@
     },
     {
       "date": "2026-12-30",
-      "temp_mean_c": 31.92,
-      "temp_min_c": 30.21,
+      "temp_mean_c": 31.78,
+      "temp_min_c": 29.84,
       "temp_max_c": 33.61,
-      "pressure_mean_hpa": 996.52,
+      "pressure_mean_hpa": 996.65,
       "pressure_min_hpa": 996.11,
-      "pressure_max_hpa": 997.95,
-      "humidity_mean_rh": 27.9,
+      "pressure_max_hpa": 998.19,
+      "humidity_mean_rh": 28.2,
       "humidity_min_rh": 25.7,
-      "dew_point_mean_c": 11.1,
-      "delta_t_mean_c": 12.62,
-      "gdd_base10": 21.91,
+      "dew_point_mean_c": 11.14,
+      "delta_t_mean_c": 12.51,
+      "gdd_base10": 21.73,
       "rainfall_mm": 0.0,
-      "samples": 80
+      "samples": 87
     }
   ],
   "weekly": [
@@ -328,7 +328,7 @@
       "week_start": "2026-12-21"
     },
     {
-      "temp_mean_c": 29.83,
+      "temp_mean_c": 29.76,
       "temp_min_c": 27.73,
       "temp_max_c": 33.61,
       "days": 2,
@@ -338,7 +338,7 @@
   ],
   "monthly": [
     {
-      "temp_mean_c": 26.48,
+      "temp_mean_c": 26.46,
       "temp_min_c": 19.52,
       "temp_max_c": 33.61,
       "days": 11,
@@ -348,13 +348,13 @@
       "rainfall_pct_of_avg": 0.0,
       "frost_days": 0,
       "hot_days": 0,
-      "gdd_base10": 181.0,
+      "gdd_base10": 180.8,
       "pressure_min_hpa": 996.11,
       "pressure_max_hpa": 1017.82,
       "humidity_min_rh": 25.7,
-      "humidity_mean_rh": 43.4,
+      "humidity_mean_rh": 43.5,
       "dew_point_mean_c": 12.5,
-      "delta_t_mean_c": 8.6
+      "delta_t_mean_c": 8.5
     }
   ]
 }
