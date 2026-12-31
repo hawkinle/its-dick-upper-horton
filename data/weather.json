@@ -4,7 +4,7 @@
     "location": "Upper Horton, NSW",
     "elevation_m": 384
   },
-  "generated_at": "2027-01-01T01:00:01.725615+11:00",
+  "generated_at": "2027-01-01T01:07:01.473159+11:00",
   "feed_status": "online",
   "sensor_status": {
     "temperature": "online",
@@ -18,18 +18,18 @@
     "temp_updated_at": "2027-01-01T00:36:39.859194+11:00",
     "today_min_c": 25.16,
     "today_max_c": 25.27,
-    "pressure_sea_level_hpa": 1004.29,
-    "pressure_updated_at": "2027-01-01T00:59:43.779285+11:00",
+    "pressure_sea_level_hpa": 1004.25,
+    "pressure_updated_at": "2027-01-01T01:06:44.972536+11:00",
     "pressure_trend": {
-      "delta_3h_hpa": -0.57,
-      "direction": "steady",
-      "label": "Steady",
+      "delta_3h_hpa": -1.08,
+      "direction": "falling",
+      "label": "Falling",
       "alert": false
     },
-    "humidity_rh": 38.8,
+    "humidity_rh": 38.6,
     "today_min_humidity_rh": 38.6,
-    "dew_point_c": 10.24,
-    "delta_t_c": 8.88,
+    "dew_point_c": 10.18,
+    "delta_t_c": 8.9,
     "spray_window": {
       "status": "marginal",
       "label": "Marginal \u2014 caution (8\u201310 \u00b0C)"
@@ -44,7 +44,7 @@
       "observed_hours": 5,
       "threshold_c": 22.0
     },
-    "vpd_kpa": 1.97,
+    "vpd_kpa": 1.98,
     "vpd_status": {
       "status": "drying",
       "label": "Good hay curing / drying (1.2\u20132.5 kPa)"
@@ -240,6 +240,11 @@
       "ts": "2027-01-01T00:00:00+11:00",
       "label": "00:00",
       "hpa": 1004.37
+    },
+    {
+      "ts": "2027-01-01T01:00:00+11:00",
+      "label": "01:00",
+      "hpa": 1004.29
     }
   ],
   "daily": [
@@ -446,7 +451,7 @@
       "humidity_mean_rh": 38.7,
       "humidity_min_rh": 38.6,
       "dew_point_mean_c": 10.2,
-      "delta_t_mean_c": 8.87,
+      "delta_t_mean_c": 8.88,
       "gdd_base10": 15.21,
       "rainfall_mm": 0.0,
       "samples": 16
