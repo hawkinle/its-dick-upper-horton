@@ -4,7 +4,7 @@
     "location": "Upper Horton, NSW",
     "elevation_m": 384
   },
-  "generated_at": "2027-01-01T15:00:01.479307+11:00",
+  "generated_at": "2027-01-01T15:07:01.243852+11:00",
   "feed_status": "online",
   "sensor_status": {
     "temperature": "online",
@@ -14,27 +14,27 @@
     "delta_t": "online"
   },
   "current": {
-    "temp_c": 27.76,
-    "temp_updated_at": "2027-01-01T14:59:06.930501+11:00",
+    "temp_c": 27.95,
+    "temp_updated_at": "2027-01-01T15:06:08.123125+11:00",
     "today_min_c": 22.27,
-    "today_max_c": 27.76,
-    "pressure_sea_level_hpa": 1005.9,
-    "pressure_updated_at": "2027-01-01T14:59:06.930690+11:00",
+    "today_max_c": 27.95,
+    "pressure_sea_level_hpa": 1005.83,
+    "pressure_updated_at": "2027-01-01T15:06:08.123327+11:00",
     "pressure_trend": {
-      "delta_3h_hpa": -2.34,
+      "delta_3h_hpa": -2.37,
       "direction": "falling",
       "label": "Falling",
       "alert": false
     },
-    "humidity_rh": 20.1,
+    "humidity_rh": 20.4,
     "today_min_humidity_rh": 19.0,
-    "dew_point_c": 2.81,
-    "delta_t_c": 13.36,
+    "dew_point_c": 3.19,
+    "delta_t_c": 13.34,
     "spray_window": {
       "status": "too_dry",
       "label": "High evaporation (>10 \u00b0C)"
     },
-    "thi": 71.3,
+    "thi": 71.5,
     "heat_stress": {
       "status": "normal",
       "label": "Normal (<72)"
@@ -44,7 +44,7 @@
       "observed_hours": 12,
       "threshold_c": 22.0
     },
-    "vpd_kpa": 2.98,
+    "vpd_kpa": 3.0,
     "vpd_status": {
       "status": "stress",
       "label": "High drying / fuel stress (>2.5 kPa)"
@@ -64,16 +64,16 @@
   },
   "summary": {
     "rolling_7d": {
-      "temp_mean_c": 26.98,
+      "temp_mean_c": 26.99,
       "temp_min_c": 22.27,
       "temp_max_c": 33.61,
       "days": 5,
       "rainfall_mm": 0.0
     },
     "current_month": {
-      "temp_mean_c": 24.28,
+      "temp_mean_c": 24.32,
       "temp_min_c": 22.27,
-      "temp_max_c": 27.76,
+      "temp_max_c": 27.95,
       "days": 1,
       "month": "2027-01"
     },
@@ -124,7 +124,7 @@
     {
       "ts": "2026-12-31T15:00:00+11:00",
       "label": "15:00",
-      "hpa": 998.08
+      "hpa": 998.11
     },
     {
       "ts": "2026-12-31T16:00:00+11:00",
@@ -240,6 +240,11 @@
       "ts": "2027-01-01T14:00:00+11:00",
       "label": "14:00",
       "hpa": 1006.11
+    },
+    {
+      "ts": "2027-01-01T15:00:00+11:00",
+      "label": "15:00",
+      "hpa": 1005.86
     }
   ],
   "daily": [
@@ -437,19 +442,19 @@
     },
     {
       "date": "2027-01-01",
-      "temp_mean_c": 24.28,
+      "temp_mean_c": 24.32,
       "temp_min_c": 22.27,
-      "temp_max_c": 27.76,
-      "pressure_mean_hpa": 1006.59,
+      "temp_max_c": 27.95,
+      "pressure_mean_hpa": 1006.58,
       "pressure_min_hpa": 1003.84,
       "pressure_max_hpa": 1008.95,
-      "humidity_mean_rh": 30.9,
+      "humidity_mean_rh": 30.8,
       "humidity_min_rh": 19.0,
-      "dew_point_mean_c": 5.6,
-      "delta_t_mean_c": 10.16,
-      "gdd_base10": 15.02,
+      "dew_point_mean_c": 5.58,
+      "delta_t_mean_c": 10.18,
+      "gdd_base10": 15.11,
       "rainfall_mm": 0.0,
-      "samples": 592
+      "samples": 599
     }
   ],
   "weekly": [
@@ -470,7 +475,7 @@
       "week_start": "2026-12-21"
     },
     {
-      "temp_mean_c": 27.11,
+      "temp_mean_c": 27.12,
       "temp_min_c": 22.27,
       "temp_max_c": 33.61,
       "days": 4,
@@ -499,9 +504,9 @@
       "delta_t_mean_c": 8.4
     },
     {
-      "temp_mean_c": 24.28,
+      "temp_mean_c": 24.32,
       "temp_min_c": 22.27,
-      "temp_max_c": 27.76,
+      "temp_max_c": 27.95,
       "days": 1,
       "month": "2027-01",
       "rainfall_mm": 0.0,
@@ -509,11 +514,11 @@
       "rainfall_pct_of_avg": 0.0,
       "frost_days": 0,
       "hot_days": 0,
-      "gdd_base10": 15.0,
+      "gdd_base10": 15.1,
       "pressure_min_hpa": 1003.84,
       "pressure_max_hpa": 1008.95,
       "humidity_min_rh": 19.0,
-      "humidity_mean_rh": 30.9,
+      "humidity_mean_rh": 30.8,
       "dew_point_mean_c": 5.6,
       "delta_t_mean_c": 10.2
     }
