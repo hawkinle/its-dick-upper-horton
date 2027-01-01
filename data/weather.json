@@ -4,7 +4,7 @@
     "location": "Upper Horton, NSW",
     "elevation_m": 384
   },
-  "generated_at": "2027-01-02T07:28:01.134161+11:00",
+  "generated_at": "2027-01-02T07:35:01.160820+11:00",
   "feed_status": "online",
   "sensor_status": {
     "temperature": "online",
@@ -14,21 +14,21 @@
     "delta_t": "online"
   },
   "current": {
-    "temp_c": 25.49,
-    "temp_updated_at": "2027-01-02T07:26:55.448112+11:00",
-    "today_min_c": 25.49,
+    "temp_c": 25.47,
+    "temp_updated_at": "2027-01-02T07:32:56.504568+11:00",
+    "today_min_c": 25.47,
     "today_max_c": 28.04,
-    "pressure_sea_level_hpa": 1015.15,
-    "pressure_updated_at": "2027-01-02T07:27:55.618970+11:00",
+    "pressure_sea_level_hpa": 1015.29,
+    "pressure_updated_at": "2027-01-02T07:34:56.846315+11:00",
     "pressure_trend": {
-      "delta_3h_hpa": 2.68,
+      "delta_3h_hpa": 2.76,
       "direction": "rising",
       "label": "Rising",
       "alert": false
     },
-    "humidity_rh": 33.9,
+    "humidity_rh": 33.8,
     "today_min_humidity_rh": 23.1,
-    "dew_point_c": 8.42,
+    "dew_point_c": 8.38,
     "delta_t_c": 9.8,
     "spray_window": {
       "status": "marginal",
@@ -124,7 +124,7 @@
     {
       "ts": "2027-01-01T07:00:00+11:00",
       "label": "07:00",
-      "hpa": 1007.92
+      "hpa": 1007.96
     },
     {
       "ts": "2027-01-01T08:00:00+11:00",
@@ -244,7 +244,7 @@
     {
       "ts": "2027-01-02T07:00:00+11:00",
       "label": "07:00",
-      "hpa": 1014.91
+      "hpa": 1014.97
     }
   ],
   "daily": [
@@ -458,19 +458,19 @@
     },
     {
       "date": "2027-01-02",
-      "temp_mean_c": 26.73,
-      "temp_min_c": 25.49,
+      "temp_mean_c": 26.72,
+      "temp_min_c": 25.47,
       "temp_max_c": 28.04,
-      "pressure_mean_hpa": 1012.5,
+      "pressure_mean_hpa": 1012.53,
       "pressure_min_hpa": 1010.86,
-      "pressure_max_hpa": 1015.15,
+      "pressure_max_hpa": 1015.26,
       "humidity_mean_rh": 30.8,
       "humidity_min_rh": 23.1,
-      "dew_point_mean_c": 7.95,
+      "dew_point_mean_c": 7.96,
       "delta_t_mean_c": 10.73,
-      "gdd_base10": 16.77,
+      "gdd_base10": 16.75,
       "rainfall_mm": 0.0,
-      "samples": 247
+      "samples": 249
     }
   ],
   "weekly": [
@@ -532,7 +532,7 @@
       "hot_days": 0,
       "gdd_base10": 33.8,
       "pressure_min_hpa": 1003.84,
-      "pressure_max_hpa": 1015.15,
+      "pressure_max_hpa": 1015.26,
       "humidity_min_rh": 19.0,
       "humidity_mean_rh": 29.0,
       "dew_point_mean_c": 6.7,
