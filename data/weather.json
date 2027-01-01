@@ -4,7 +4,7 @@
     "location": "Upper Horton, NSW",
     "elevation_m": 384
   },
-  "generated_at": "2027-01-02T00:35:01.442390+11:00",
+  "generated_at": "2027-01-02T00:42:01.467769+11:00",
   "feed_status": "online",
   "sensor_status": {
     "temperature": "online",
@@ -14,22 +14,22 @@
     "delta_t": "online"
   },
   "current": {
-    "temp_c": 27.76,
-    "temp_updated_at": "2027-01-02T00:34:45.158118+11:00",
-    "today_min_c": 27.76,
+    "temp_c": 27.7,
+    "temp_updated_at": "2027-01-02T00:41:46.349361+11:00",
+    "today_min_c": 27.7,
     "today_max_c": 28.04,
-    "pressure_sea_level_hpa": 1011.11,
-    "pressure_updated_at": "2027-01-02T00:34:45.158270+11:00",
+    "pressure_sea_level_hpa": 1011.13,
+    "pressure_updated_at": "2027-01-02T00:41:46.349482+11:00",
     "pressure_trend": {
-      "delta_3h_hpa": 1.89,
+      "delta_3h_hpa": 1.77,
       "direction": "rising",
       "label": "Rising",
       "alert": false
     },
-    "humidity_rh": 23.9,
+    "humidity_rh": 24.4,
     "today_min_humidity_rh": 23.1,
-    "dew_point_c": 5.27,
-    "delta_t_c": 12.44,
+    "dew_point_c": 5.53,
+    "delta_t_c": 12.3,
     "spray_window": {
       "status": "too_dry",
       "label": "High evaporation (>10 \u00b0C)"
@@ -44,7 +44,7 @@
       "observed_hours": 5,
       "threshold_c": 22.0
     },
-    "vpd_kpa": 2.84,
+    "vpd_kpa": 2.81,
     "vpd_status": {
       "status": "stress",
       "label": "High drying / fuel stress (>2.5 kPa)"
@@ -71,7 +71,7 @@
       "rainfall_mm": 0.0
     },
     "current_month": {
-      "temp_mean_c": 27.29,
+      "temp_mean_c": 27.27,
       "temp_min_c": 22.27,
       "temp_max_c": 31.8,
       "days": 2,
@@ -124,7 +124,7 @@
     {
       "ts": "2027-01-01T00:00:00+11:00",
       "label": "00:00",
-      "hpa": 1004.32
+      "hpa": 1004.34
     },
     {
       "ts": "2027-01-01T01:00:00+11:00",
@@ -244,7 +244,7 @@
     {
       "ts": "2027-01-02T00:00:00+11:00",
       "label": "00:00",
-      "hpa": 1011.02
+      "hpa": 1011.04
     }
   ],
   "daily": [
@@ -458,19 +458,19 @@
     },
     {
       "date": "2027-01-02",
-      "temp_mean_c": 27.9,
-      "temp_min_c": 27.76,
+      "temp_mean_c": 27.87,
+      "temp_min_c": 27.7,
       "temp_max_c": 28.04,
-      "pressure_mean_hpa": 1011.02,
+      "pressure_mean_hpa": 1011.04,
       "pressure_min_hpa": 1010.86,
       "pressure_max_hpa": 1011.15,
-      "humidity_mean_rh": 23.5,
+      "humidity_mean_rh": 23.6,
       "humidity_min_rh": 23.1,
-      "dew_point_mean_c": 5.16,
-      "delta_t_mean_c": 12.56,
-      "gdd_base10": 17.9,
+      "dew_point_mean_c": 5.21,
+      "delta_t_mean_c": 12.52,
+      "gdd_base10": 17.87,
       "rainfall_mm": 0.0,
-      "samples": 25
+      "samples": 29
     }
   ],
   "weekly": [
@@ -520,7 +520,7 @@
       "delta_t_mean_c": 8.4
     },
     {
-      "temp_mean_c": 27.29,
+      "temp_mean_c": 27.27,
       "temp_min_c": 22.27,
       "temp_max_c": 31.8,
       "days": 2,
