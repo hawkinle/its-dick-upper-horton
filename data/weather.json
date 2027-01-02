@@ -4,7 +4,7 @@
     "location": "Upper Horton, NSW",
     "elevation_m": 384
   },
-  "generated_at": "2027-01-02T22:49:01.606924+11:00",
+  "generated_at": "2027-01-02T22:56:01.599679+11:00",
   "feed_status": "online",
   "sensor_status": {
     "temperature": "online",
@@ -14,22 +14,22 @@
     "delta_t": "online"
   },
   "current": {
-    "temp_c": 27.67,
-    "temp_updated_at": "2027-01-02T22:48:32.749102+11:00",
+    "temp_c": 27.75,
+    "temp_updated_at": "2027-01-02T22:55:33.943163+11:00",
     "today_min_c": 25.27,
     "today_max_c": 32.0,
-    "pressure_sea_level_hpa": 1013.2,
-    "pressure_updated_at": "2027-01-02T22:48:32.749244+11:00",
+    "pressure_sea_level_hpa": 1013.3,
+    "pressure_updated_at": "2027-01-02T22:55:33.943304+11:00",
     "pressure_trend": {
-      "delta_3h_hpa": 1.98,
+      "delta_3h_hpa": 1.99,
       "direction": "rising",
       "label": "Rising",
       "alert": false
     },
-    "humidity_rh": 30.3,
+    "humidity_rh": 30.1,
     "today_min_humidity_rh": 21.7,
     "dew_point_c": 8.66,
-    "delta_t_c": 11.0,
+    "delta_t_c": 11.06,
     "spray_window": {
       "status": "too_dry",
       "label": "High evaporation (>10 \u00b0C)"
@@ -44,7 +44,7 @@
       "observed_hours": 12,
       "threshold_c": 22.0
     },
-    "vpd_kpa": 2.59,
+    "vpd_kpa": 2.6,
     "vpd_status": {
       "status": "stress",
       "label": "High drying / fuel stress (>2.5 kPa)"
@@ -124,7 +124,7 @@
     {
       "ts": "2027-01-01T22:00:00+11:00",
       "label": "22:00",
-      "hpa": 1010.08
+      "hpa": 1010.09
     },
     {
       "ts": "2027-01-01T23:00:00+11:00",
@@ -244,7 +244,7 @@
     {
       "ts": "2027-01-02T22:00:00+11:00",
       "label": "22:00",
-      "hpa": 1012.96
+      "hpa": 1012.99
     }
   ],
   "daily": [
@@ -466,11 +466,11 @@
       "pressure_max_hpa": 1015.74,
       "humidity_mean_rh": 29.2,
       "humidity_min_rh": 21.7,
-      "dew_point_mean_c": 7.87,
+      "dew_point_mean_c": 7.88,
       "delta_t_mean_c": 11.31,
       "gdd_base10": 18.63,
       "rainfall_mm": 0.28,
-      "samples": 983
+      "samples": 988
     }
   ],
   "weekly": [
