@@ -4,7 +4,7 @@
     "location": "Upper Horton, NSW",
     "elevation_m": 384
   },
-  "generated_at": "2027-01-02T23:00:01.535290+11:00",
+  "generated_at": "2027-01-02T23:07:01.484800+11:00",
   "feed_status": "online",
   "sensor_status": {
     "temperature": "online",
@@ -14,27 +14,27 @@
     "delta_t": "online"
   },
   "current": {
-    "temp_c": 27.77,
-    "temp_updated_at": "2027-01-02T22:59:34.625960+11:00",
+    "temp_c": 27.81,
+    "temp_updated_at": "2027-01-02T23:06:35.818504+11:00",
     "today_min_c": 25.27,
     "today_max_c": 32.0,
-    "pressure_sea_level_hpa": 1013.28,
-    "pressure_updated_at": "2027-01-02T22:58:34.454962+11:00",
+    "pressure_sea_level_hpa": 1013.34,
+    "pressure_updated_at": "2027-01-02T23:06:35.818686+11:00",
     "pressure_trend": {
-      "delta_3h_hpa": 1.91,
+      "delta_3h_hpa": 1.84,
       "direction": "rising",
       "label": "Rising",
       "alert": false
     },
     "humidity_rh": 30.1,
     "today_min_humidity_rh": 21.7,
-    "dew_point_c": 8.66,
-    "delta_t_c": 11.07,
+    "dew_point_c": 8.72,
+    "delta_t_c": 11.06,
     "spray_window": {
       "status": "too_dry",
       "label": "High evaporation (>10 \u00b0C)"
     },
-    "thi": 72.6,
+    "thi": 72.7,
     "heat_stress": {
       "status": "alert",
       "label": "Alert (72\u201378)"
@@ -124,7 +124,7 @@
     {
       "ts": "2027-01-01T23:00:00+11:00",
       "label": "23:00",
-      "hpa": 1010.49
+      "hpa": 1010.53
     },
     {
       "ts": "2027-01-02T00:00:00+11:00",
@@ -240,6 +240,11 @@
       "ts": "2027-01-02T22:00:00+11:00",
       "label": "22:00",
       "hpa": 1013.01
+    },
+    {
+      "ts": "2027-01-02T23:00:00+11:00",
+      "label": "23:00",
+      "hpa": 1013.32
     }
   ],
   "daily": [
@@ -465,7 +470,7 @@
       "delta_t_mean_c": 11.31,
       "gdd_base10": 18.63,
       "rainfall_mm": 0.28,
-      "samples": 991
+      "samples": 994
     }
   ],
   "weekly": [
